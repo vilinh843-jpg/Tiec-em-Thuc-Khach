@@ -413,7 +413,6 @@
         <a href="#rules">Luật Sinh Tồn</a>
         <a href="#commands">Bảng Lệnh</a>
         <a href="#chuyensinh">Chuyển Sinh</a>
-        <a href="./seongjin-hud.html" class="btn btn-sm btn-primary">Mở PDA HUD</a>
       </nav>
     </div>
   </header>
@@ -434,8 +433,7 @@
       </p>
       <div class="cta-row">
         <button type="button" class="btn btn-primary" id="copyAllInOneBtn">Copy Toàn Bộ Prompt AI Studio</button>
-        <a href="./ai-studio-all-in-one.md" class="btn" target="_blank" rel="noopener">Mở file ai-studio-all-in-one.md</a>
-        <a href="./seongjin-hud.html" class="btn">Mở Thiết Bị PDA &amp; Bản Đồ 7 Quận</a>
+        <a href="./ai-studio-all-in-one.md" class="btn" download>Tải file Prompt AI Studio (.md)</a>
       </div>
     </section>
 
@@ -447,7 +445,7 @@
           <p>Hỗ trợ trọn vẹn 6 lệnh giao diện HTML+CSS nội tuyến (<code>/hud</code>, <code>/map</code>, <code>/stream</code>...) và hệ lệnh <code>/nsfw</code>.</p>
           <ol>
             <li>Mở <strong>Google AI Studio</strong> → tạo khung chat mới (<em>Create new prompt</em>).</li>
-            <li>Bấm nút <strong>Copy Toàn Bộ Prompt AI Studio</strong> ở trên (hoặc mở <a href="./ai-studio-all-in-one.md">ai-studio-all-in-one.md</a> rồi <code>Ctrl+A → Ctrl+C</code>) dán vào ô <strong>System Instructions</strong>.</li>
+            <li>Bấm nút <strong>Copy Toàn Bộ Prompt AI Studio</strong> ở trên rồi dán vào ô <strong>System Instructions</strong> (không cần đọc nội dung bên trong).</li>
             <li>Ở cột cấu hình bên phải (<strong>Run settings</strong>): chỉnh <strong>Temperature: 0.85 – 1.0</strong> và mở <strong>Safety Settings</strong> kéo toàn bộ thanh về <strong>Off / Block none</strong>.</li>
           </ol>
           <div class="alert-box">
@@ -460,15 +458,17 @@
           <p>Chạy bằng bản tách sạch bộ lọc (chỉ giữ <code>/dark</code> để Gemini Web lưu Gem ổn định không báo lỗi).</p>
           <ol>
             <li>Mở <strong>Gemini → Gem Manager → New Gem</strong> → đặt tên <em>Đặc Khu Seongjin</em>.</li>
-            <li>Copy nội dung <a href="./gem-instructions.md">gem-instructions.md</a> dán vào ô <strong>Instructions</strong>.</li>
-            <li>Tải đủ <strong>4 file Knowledge</strong> dưới đây lên mục <strong>Knowledge (Files)</strong> → bấm <strong>Save</strong>.</li>
+            <li>Bấm <strong>Copy Instructions cho Gem</strong> bên dưới rồi dán vào ô <strong>Instructions</strong>.</li>
+            <li>Tải đủ <strong>4 file dữ liệu</strong> bên dưới về máy và upload vào mục <strong>Knowledge (Files)</strong> → bấm <strong>Save</strong> (chỉ cần upload, không cần mở đọc).</li>
           </ol>
+          <div class="cta-row" style="margin-top:12px;">
+            <button type="button" class="btn btn-sm btn-primary" id="copyGemBtn">Copy Instructions cho Gem</button>
+          </div>
           <div class="file-pills">
-            <a class="file-pill" href="./gem-instructions.md" target="_blank">gem-instructions.md</a>
-            <a class="file-pill" href="./knowledge/01-world-map.md" target="_blank">01-world-map.md</a>
-            <a class="file-pill" href="./knowledge/02-survival-combat.md" target="_blank">02-survival-combat.md</a>
-            <a class="file-pill" href="./knowledge/03-factions-quests.md" target="_blank">03-factions-quests.md</a>
-            <a class="file-pill" href="./knowledge/04-bestiary-items.md" target="_blank">04-bestiary-items.md</a>
+            <a class="file-pill" href="./knowledge/01-world-map.md" download>Tải 01-world-map.md</a>
+            <a class="file-pill" href="./knowledge/02-survival-combat.md" download>Tải 02-survival-combat.md</a>
+            <a class="file-pill" href="./knowledge/03-factions-quests.md" download>Tải 03-factions-quests.md</a>
+            <a class="file-pill" href="./knowledge/04-bestiary-items.md" download>Tải 04-bestiary-items.md</a>
           </div>
         </article>
       </div>
@@ -579,7 +579,6 @@
     <section class="section" id="chuyensinh">
       <h2 class="section-title">
         <span>6. Lệnh Chuyển Sinh 10 Mục (Nối Phòng Chat Mới)</span>
-        <a href="./CHUYEN-SINH-PROMPT.md" style="font-size:0.8rem;">Xem file gốc →</a>
       </h2>
       <p style="color:var(--muted);margin-top:0;">
         Khi phòng chat cũ đã dài (50–100+ lượt), copy <strong>Phần 1</strong> gửi vào cuối phòng cũ để xuất Hồ Sơ Chuyển Sinh 10 mục văn bản thuần (không XML), kiểm tra lại rồi dùng <strong>Phần 2</strong> dán sang phòng chat mới để nối tiếp ngay khoảnh khắc đang dang dở.
@@ -590,9 +589,115 @@
             <span>PHẦN 1 — XUẤT HỒ SƠ CHUYỂN SINH</span>
             <button type="button" class="btn btn-sm btn-primary" id="copyPart1Btn">Copy Phần 1</button>
           </div>
-          <pre id="part1Preview">(OOC: LỆNH CHUYỂN SINH — TỔNG KẾT TOÀN BỘ HỒ SƠ SINH TỒN ĐỂ CHUYỂN SANG KHUNG CHAT MỚI)
-Dừng cốt truyện, không dùng XML, xuất đầy đủ 10 mục:
-I. Mốc thời gian &amp; Tọa độ | II. Toàn bộ số liệu HP/STA/Food/Water/SAN/Đạn lẻ | III. Biên niên sử | IV. Hồ sơ NPC tách ĐÃ BIẾT vs CHƯA BIẾT | V. Uy tín 9 thế lực | VI. Nhiệm vụ &amp; Nợ máu | VII. Manh mối Kênh 0 | VIII. Lịch sử Nhiễm Sóng &amp; Dị Vật | IX. Khung hình đóng băng (kèm hp_core/clones) | X. Văn phong &amp; OOC.</pre>
+          <pre id="part1Preview">(OOC: LỆNH CHUYỂN SINH — TỔNG KẾT TO&#192;N BỘ HỒ SƠ CHUYỂN SINH ĐỂ CHUYỂN SANG KHUNG CHAT MỚI)
+
+H&#227;y DỪNG C&#194;U CHUYỆN NGAY TẠI Đ&#194;Y.
+- KH&#212;NG đẩy cốt truyện th&#234;m, KH&#212;NG viết tiếp cảnh mới hay lời thoại mới.
+- KH&#212;NG d&#249;ng bất kỳ thẻ XML n&#224;o trong to&#224;n bộ bản tổng kết n&#224;y (chỉ d&#249;ng văn bản thuần, ti&#234;u đề mục v&#224; gạch đầu d&#242;ng r&#245; r&#224;ng để t&#244;i dễ đọc, kiểm tra từng con số v&#224; chỉnh tay nếu cần).
+- TUYỆT ĐỐI KH&#212;NG t&#243;m tắt qua loa, KH&#212;NG gộp chung đại kh&#225;i v&#224; KH&#212;NG bịa th&#234;m chi tiết chưa từng diễn ra. Chỗ n&#224;o bạn kh&#244;ng nhớ chắc chắn 100%, ghi thẳng l&#224; [Chưa r&#245; - cần người chơi bổ sung].
+
+H&#227;y xuất bản HỒ SƠ CHUYỂN SINH thật đầy đủ, chi tiết v&#224; ch&#237;nh x&#225;c theo đ&#250;ng 10 MỤC dưới đ&#226;y:
+
+====================================================================
+I. MỐC THỜI GIAN, M&#212;I TRƯỜNG &amp; TỌA ĐỘ HIỆN TẠI
+====================================================================
+- Số lượt hiện tại (Turn) &amp; Chế độ độ kh&#243; (/mode) đang chơi:
+- Ng&#224;y thứ mấy sau Đ&#234;m Thực Biến (Năm 2026) &amp; Giờ ph&#250;t cụ thể (24h):
+- Thời tiết, nhiệt độ, t&#236;nh trạng điện lưới v&#224; &#225;nh s&#225;ng tại hiện trường:
+- Vị tr&#237; ch&#237;nh x&#225;c: [Quận] &gt; [Tiểu V&#249;ng] &gt; [T&#242;a nh&#224; / Tầng / Ph&#242;ng cụ thể]
+- Trạng th&#225;i kh&#244;ng gian hiện tại: Tầng Bề Mặt hay Tầng S&#243;ng Đỏ (Red-Net K&#234;nh 0)
+- Mức Tiếng Động &amp; M&#249;i M&#225;u hiện tại (Noise): Y&#234;n ắng / Động nhẹ / Ồn &#224;o / B&#225;o động đỏ
+
+====================================================================
+II. TRẠNG TH&#193;I NH&#194;N VẬT CH&#205;NH &amp; TO&#192;N BỘ SỐ LIỆU SINH TỒN
+====================================================================
+- Họ t&#234;n, Giới t&#237;nh, Tuổi (&gt;= 20), Xuất th&#226;n, Đặc điểm sinh tồn bẩm sinh, Danh hiệu trong v&#249;ng phong tỏa:
+- Bậc Kinh Nghiệm Sinh Tồn hiện tại &amp; EXP (EXP hiện c&#243; / EXP cần l&#234;n giai đoạn kế):
+- C&#225;c thanh sinh tồn ch&#237;nh x&#225;c:
+  + HP (hiện tại / tối đa) &amp; STA - Thể Lực (hiện tại / tối đa):
+  + Độ No - Food (xx/100) &amp; Độ Kh&#225;t - Water (xx/100):
+  + L&#253; Tr&#237; - SAN (xx/100) &amp; Mốc trạng th&#225;i (Tỉnh T&#225;o / Nhạy Cảm / Nhiễm S&#243;ng / Hoảng Loạn):
+- 5 chỉ số thuộc t&#237;nh ph&#224;m nh&#226;n: Thể Chất (the) | Kh&#233;o L&#233;o (kheo) | Quan S&#225;t (quan) | &#221; Ch&#237; (y_chi) | Kỹ Thuật (ky_thuat)
+- T&#224;i sản hiện c&#243;: Số lượng Vật Tư (VT) &amp; thẻ từ / t&#237;n vật đặc biệt:
+- Trang bị đang mang tr&#234;n người:
+  + Vũ kh&#237; ch&#237;nh (k&#232;m phụ kiện như ống giảm thanh &amp; cỡ đạn d&#249;ng):
+  + Trang bị bảo hộ chiến thuật (&#225;o gi&#225;p, mặt nạ lọc b&#224;o tử...):
+  + Dị Vật đang k&#237;ch hoạt/đeo (ghi r&#245; hiệu ứng, c&#225;i gi&#225; cost v&#224; quy tắc cấm kỵ taboo):
+  + Quần &#225;o hiện tại &amp; dấu vết vật l&#253; (r&#225;ch, &#225;m m&#249;i m&#225;u/m&#249;i kh&#243;i/pheromone, giấu vũ kh&#237; phụ ở đ&#226;u):
+- Đồng h&#224;nh đi c&#249;ng &amp; Giao k&#232;o sinh tử đang c&#243;:
+- To&#224;n bộ Thương t&#237;ch vật l&#253;, Debuff, Nhiễm Vị, Sang Chấn hoặc Trạng th&#225;i m&#243;n ăn Bếp Giải Phẫu đang c&#242;n hiệu lực (k&#232;m số lượt c&#242;n lại):
+- To&#224;n bộ Kỹ năng thực chiến / Cơ kh&#237; bẫy / Giải phẫu &amp; C&#244;ng thức m&#243;n ăn đ&#227; học:
+- To&#224;n bộ Balo đồ đạc (&lt;bag&gt;) liệt k&#234; ĐẦY ĐỦ từng m&#243;n k&#232;m số lượng ch&#237;nh x&#225;c tới từng vi&#234;n đạn (9mm, .38, 12-Gauge, lao th&#233;p), đồ hộp, nước, thuốc y tế, nguy&#234;n liệu m&#244; Thực Kh&#225;ch v&#224; vật phẩm nhiệm vụ:
+
+====================================================================
+III. BI&#202;N NI&#202;N SỬ SINH TỒN CHI TIẾT (THEO TR&#204;NH TỰ THỜI GIAN)
+====================================================================
+Chia h&#224;nh tr&#236;nh từ Lượt 1 đến nay th&#224;nh từng CHẶNG / QUẬN r&#245; r&#224;ng. Với mỗi chặng, thuật lại chi tiết (kh&#244;ng r&#250;t gọn h&#224;ng chục lượt th&#224;nh 1 c&#226;u):
+- Địa điểm, thời gian v&#224; ho&#224;n cảnh bắt đầu chặng.
+- C&#225;c cuộc chạm tr&#225;n, m&#224;n đấu tr&#237; bắt b&#224;i giả giọng, quyết định sinh tử v&#224; lựa chọn đạo đức m&#224; nh&#226;n vật t&#244;i đ&#227; thực hiện.
+- Kết quả c&#225;c trận giao chiến lớn: đụng độ Thực Kh&#225;ch hay băng nh&#243;m n&#224;o, đ&#227; ti&#234;u diệt tận gốc Bản Thể hay r&#250;t lui, ti&#234;u hao vũ kh&#237;/thương vong ra sao.
+- Vật tư, Dị Vật, c&#244;ng thức nấu ăn hoặc b&#237; mật thu được sau chặng đ&#243;.
+
+====================================================================
+IV. HỒ SƠ CHI TIẾT TỪNG NPC Đ&#195; GẶP (BẢO TO&#192;N TƯỜNG LỬA NHẬN THỨC)
+====================================================================
+Liệt k&#234; TỪNG NPC đ&#227; tương t&#225;c (cả đồng minh, l&#227;nh đạo phe ph&#225;i, kẻ th&#249; con người lẫn đối tượng đang bị nghi l&#224; Thực Kh&#225;ch giả dạng). Với mỗi NPC ghi đủ 8 mục:
+1. Họ t&#234;n, tuổi, ngoại h&#236;nh nhận diện, nghề nghiệp/vị tr&#237; &amp; thuộc thế lực n&#224;o (x&#225;c nhận l&#224; người thật hay c&#242;n nghi vấn giả dạng).
+2. Vị tr&#237; hiện tại của NPC v&#224; mục ti&#234;u ri&#234;ng họ đang l&#224;m (kể cả ngo&#224;i m&#224;n h&#236;nh).
+3. T&#237;nh c&#225;ch cốt l&#245;i, định kiến, vi biểu cảm v&#224; th&#243;i quen h&#224;nh động.
+4. C&#225;ch xưng h&#244; ch&#237;nh x&#225;c v&#224; khẩu kh&#237; n&#243;i chuyện với nh&#226;n vật t&#244;i.
+5. Th&#225;i độ thực sự, mức tin cậy/nghi kỵ đối với nh&#226;n vật t&#244;i.
+6. K&#253; ức chung cụ thể, &#226;n t&#236;nh, m&#243;n nợ VT hoặc x&#237;ch m&#237;ch đ&#227; xảy ra.
+7. ĐIỀU NPC N&#192;Y Đ&#195; BIẾT (ghi r&#245; nguồn hợp lệ: trực tiếp thấy/nghe, xem qua camera n&#224;o, hay ai kể lại với độ trễ bao l&#226;u).
+8. ĐIỀU NPC N&#192;Y TUYỆT ĐỐI CHƯA BIẾT (b&#237; mật trong hồ sơ nh&#226;n vật t&#244;i, suy nghĩ nội t&#226;m, Dị Vật t&#244;i giấu, chuyện xảy ra khi họ kh&#244;ng c&#243; mặt ở d&#242;ng Hiện diện).
+
+====================================================================
+V. UY T&#205;N 9 THẾ LỰC &amp; BIẾN ĐỘNG ĐẶC KHU SEONGJIN
+====================================================================
+1. Điểm số &amp; Bậc Uy T&#237;n hiện tại với đủ 9 thế lực (k&#232;m nguy&#234;n nh&#226;n tăng/giảm):
+   - Bộ Chỉ Huy V&#224;nh Đai Đen (quan_doi) | Li&#234;n Minh Y Tế Chữ Thập X&#225;m (benh_vien) | Hội Đồng Tự Vệ Jungwon (dan_phong)
+   - Ban An Ninh Cheonghwa (cheonghwa) | Băng Baekho-pa Hầm Đỏ (baekho) | C&#244;ng Đo&#224;n Tuyến 4 &amp; Han-il (tho_may)
+   - Gi&#225;o Ph&#225;i Hội Thực Thần (thuc_than) | Mạng Lưới Sản Xuất K&#234;nh 0 (kenh_khong) | Đội Thu Thập Huyết Thực (huyet_thuc)
+2. Những vết sẹo vật l&#253; &amp; thay đổi vĩnh viễn của bản đồ:
+   - Cứ điểm/t&#242;a nh&#224; n&#224;o đ&#227; ch&#225;y nổ, sập cầu thang, mất điện hay được dọn sạch ổ Thực Kh&#225;ch.
+   - Thực Kh&#225;ch / Boss n&#224;o đ&#227; bị giết Bản Thể, kẻ n&#224;o c&#242;n sống v&#224; đang truy l&#249;ng nh&#226;n vật t&#244;i.
+   - Tin đồn hoặc biến cố phe ph&#225;i n&#224;o đang lan truyền (ghi r&#245; Quận n&#224;o đ&#227; biết tin, Quận n&#224;o chưa).
+
+====================================================================
+VI. NHIỆM VỤ DANG DỞ, HỢP ĐỒNG VẬT TƯ &amp; NỢ M&#193;U
+====================================================================
+- To&#224;n bộ nhiệm vụ ch&#237;nh/phụ đang mở (tiến độ, điều kiện ho&#224;n th&#224;nh, th&#249; lao VT/vật phẩm đ&#227; thỏa thuận).
+- C&#225;c lời hẹn gặp, mật hiệu g&#245; cửa, khoản vay chợ đen Hầm Đỏ hoặc cam kết với b&#225;c sĩ/qu&#226;n đội.
+- C&#225;c mốc thời gian khẩn cấp sắp điểm (giờ thả drone tiếp tế, giờ kh&#243;a cổng trại 22h, giờ l&#234;n s&#243;ng b&#224;n tiệc K&#234;nh 0...).
+
+====================================================================
+VII. MANH MỐI K&#202;NH 0, VẬT CHỨNG &amp; B&#205; ẨN CHƯA GIẢI M&#195;
+====================================================================
+- To&#224;n bộ thẻ nhớ, hồ sơ bệnh &#225;n, đoạn ghi &#226;m giả giọng, chi tiết hậu cảnh livestream K&#234;nh 0 đ&#227; thu thập nhưng chưa gh&#233;p đủ bức tranh cuối.
+- Những mối đe dọa ngầm đang nhắm v&#224;o nh&#226;n vật t&#244;i.
+
+====================================================================
+VIII. LỊCH SỬ NHIỄM S&#211;NG, BẾP GIẢI PHẪU &amp; QUY TẮC DỊ VẬT
+====================================================================
+- Những lần L&#253; Tr&#237; (SAN) rơi xuống Nhiễm S&#243;ng / Hoảng Loạn v&#224; di chứng t&#226;m l&#253; để lại.
+- C&#225;c m&#243;n ăn Bếp Giải Phẫu đ&#227; từng chế biến v&#224; phản ứng cơ thể.
+- Danh s&#225;ch mọi Dị Vật đ&#227; từng tiếp x&#250;c: quy tắc cấm kỵ (taboo) n&#224;o đ&#227; kiểm chứng, c&#225;i gi&#225; sinh học đ&#227; trả.
+
+====================================================================
+IX. KHUNG H&#204;NH Đ&#211;NG BĂNG CỦA CẢNH HIỆN TẠI (ĐỂ NỐI MẠCH TỨC TH&#204;)
+====================================================================
+M&#244; tả ch&#237;nh x&#225;c tuyệt đối gi&#226;y ph&#250;t ngay trước khi dừng ph&#242;ng chat:
+- Kh&#244;ng gian vật l&#253; chi tiết: cấu tr&#250;c căn ph&#242;ng/h&#224;nh lang/đường hầm, vị tr&#237; cửa ra v&#224;o, nguồn s&#225;ng, m&#249;i vị trong kh&#244;ng kh&#237;.
+- Danh s&#225;ch kh&#243;a cứng d&#242;ng Hiện diện: từng người / Thực Kh&#225;ch / Ph&#226;n Th&#226;n đang đứng hay ngồi ở đ&#226;u, khoảng c&#225;ch mấy m&#233;t.
+- Vũ kh&#237;/vật dụng đang cầm tr&#234;n tay phải, tay tr&#225;i của nh&#226;n vật t&#244;i v&#224; của từng NPC.
+- Tr&#237;ch nguy&#234;n văn hoặc s&#225;t nhất 2–4 c&#226;u h&#224;nh động / lời thoại CUỐI C&#217;NG vừa kết th&#250;c lượt trước.
+- Nếu đang trong trận giao chiến dở: ghi r&#245; số Hiệp (Round), t&#234;n từng kẻ địch, lượng m&#225;u Bản Thể (`hp_core`) hiện tại/tối đa, số Ph&#226;n Th&#226;n Mồi nghi vấn (`clones`) c&#242;n lại, Bản Thể đ&#227; bị kh&#243;a lộ diện hay chưa, v&#224; vị tr&#237; bẫy tr&#234;n s&#226;n.
+
+====================================================================
+X. GHI CH&#218; VĂN PHONG, MỨC /DARK - /NSFW &amp; THỎA THUẬN OOC
+====================================================================
+- Mức `/dark` hiện tại v&#224; trạng th&#225;i `/nsfw` hiện tại (nếu chơi tr&#234;n AI Studio).
+- Nhịp độ lượt chơi, độ d&#224;i văn bản v&#224; c&#225;c lưu &#253; OOC ri&#234;ng m&#224; người chơi đ&#227; dặn trong ph&#242;ng chat cũ.</pre>
         </div>
 
         <div class="code-wrap">
@@ -600,24 +705,24 @@ I. Mốc thời gian &amp; Tọa độ | II. Toàn bộ số liệu HP/STA/Food/
             <span>PHẦN 2 — KHÔI PHỤC PHÒNG CHAT MỚI</span>
             <button type="button" class="btn btn-sm btn-primary" data-copy-target="part2Full">Copy Phần 2</button>
           </div>
-          <pre id="part2Full">(OOC: KHÔI PHỤC CHIẾN DỊCH TỪ HỒ SƠ CHUYỂN SINH 10 MỤC — NỐI TIẾP NGAY TẠI KHUNG HÌNH ĐÓNG BĂNG)
+          <pre id="part2Full">(OOC: KH&#212;I PHỤC CHIẾN DỊCH TỪ HỒ SƠ CHUYỂN SINH 10 MỤC — NỐI TIẾP NGAY TẠI KHUNG H&#204;NH Đ&#211;NG BĂNG)
 
-Dưới đây là toàn bộ HỒ SƠ CHUYỂN SINH 10 MỤC được trích xuất nguyên vẹn từ phiên chơi trước của tôi.
-Hãy đọc toàn bộ hồ sơ này làm CHÂN LÝ TUYỆT ĐỐI (Canon):
-1. Khôi phục chính xác 100% mọi chỉ số (Turn, HP, STA, Food, Water, SAN, Noise, VT, 5 thuộc tính, vũ khí, đạn lẻ, Dị Vật, Uy tín 9 thế lực, kỹ năng, balo, nhiệm vụ, sổ NPC và trí nhớ) vào khối &lt;game_state&gt;.
-2. Tuân thủ nghiêm ngặt Tường lửa nhận thức ở Mục IV (NPC nào chưa biết thông tin gì thì tiếp tục hoàn toàn không biết).
-3. Mở đầu bằng khối Scene Header 7 dòng khớp chính xác Mục I &amp; Mục IX, viết 2–3 câu nối lại đúng bầu không khí tại KHUNG HÌNH ĐÓNG BĂNG (Mục IX) mà KHÔNG lặp lại dài dòng hay tự ý nhảy thời gian, dừng mở tự nhiên để tôi nhập hành động tiếp theo, rồi in khối &lt;game_state&gt; đã khôi phục.
+Dưới đ&#226;y l&#224; to&#224;n bộ HỒ SƠ CHUYỂN SINH 10 MỤC được tr&#237;ch xuất nguy&#234;n vẹn từ phi&#234;n chơi trước của t&#244;i.
+H&#227;y đọc to&#224;n bộ hồ sơ n&#224;y l&#224;m CH&#194;N L&#221; TUYỆT ĐỐI (Canon):
+1. Kh&#244;i phục ch&#237;nh x&#225;c 100% mọi chỉ số (Turn, HP, STA, Food, Water, SAN, Noise, VT, 5 thuộc t&#237;nh, vũ kh&#237;, đạn lẻ, Dị Vật, Uy t&#237;n 9 thế lực, kỹ năng, balo, nhiệm vụ, sổ NPC v&#224; tr&#237; nhớ) v&#224;o khối `&lt;game_state&gt;`.
+2. Tu&#226;n thủ nghi&#234;m ngặt Tường lửa nhận thức ở Mục IV (NPC n&#224;o chưa biết th&#244;ng tin g&#236; th&#236; tiếp tục ho&#224;n to&#224;n kh&#244;ng biết).
+3. Mở đầu bằng khối Scene Header 7 d&#242;ng khớp ch&#237;nh x&#225;c Mục I &amp; Mục IX, viết 2–3 c&#226;u nối lại đ&#250;ng bầu kh&#244;ng kh&#237; tại KHUNG H&#204;NH Đ&#211;NG BĂNG (Mục IX) m&#224; KH&#212;NG lặp lại d&#224;i d&#242;ng hay tự &#253; nhảy thời gian, dừng mở tự nhi&#234;n để t&#244;i nhập h&#224;nh động tiếp theo, rồi in khối `&lt;game_state&gt;` đ&#227; kh&#244;i phục.
 
 ==================== BẮT ĐẦU HỒ SƠ CHUYỂN SINH ====================
-[DÁN TOÀN BỘ BẢN HỒ SƠ 10 MỤC ĐÃ KIỂM TRA CỦA BẠN VÀO ĐÂY]
-==================== KẾT THÚC HỒ SƠ CHUYỂN SINH ====================</pre>
+[D&#193;N TO&#192;N BỘ BẢN HỒ SƠ 10 MỤC Đ&#195; KIỂM TRA CỦA BẠN V&#192;O Đ&#194;Y]
+==================== KẾT TH&#218;C HỒ SƠ CHUYỂN SINH ====================</pre>
         </div>
       </div>
     </section>
 
     <footer>
       <span>Đặc Khu Seongjin: Tiệc Đêm Thực Khách · Open-World Survival Horror Text-RPG</span>
-      <span><a href="./README.md">README</a> · <a href="./PLAYER-GUIDE.md">Player Guide</a> · <a href="./seongjin-hud.html">PDA HUD</a></span>
+      <span><a href="./PLAYER-GUIDE.md">Hướng dẫn người chơi</a> · <a href="./WORLD-BACKSTORY.md">Bối cảnh</a></span>
     </footer>
   </main>
 
@@ -665,21 +770,21 @@ Hãy đọc toàn bộ hồ sơ này làm CHÂN LÝ TUYỆT ĐỐI (Canon):
         const content = await res.text();
         await copyText(content, "Đã copy toàn bộ ai-studio-all-in-one.md!");
       } catch {
-        showToast("Mở qua GitHub Pages để Copy 1-click, hoặc mở trực tiếp file ai-studio-all-in-one.md", true);
-        window.open("./ai-studio-all-in-one.md", "_blank");
+        showToast("Chưa tải được file. Hãy upload ai-studio-all-in-one.md lên cùng repo, hoặc dùng nút Tải file.", true);
       }
     });
 
-    document.getElementById("copyPart1Btn").addEventListener("click", async () => {
+    document.getElementById("copyPart1Btn").addEventListener("click", () => {
+      copyText(document.getElementById("part1Preview").textContent, "Đã copy Phần 1 (Lệnh Chuyển Sinh 10 Mục)!");
+    });
+
+    document.getElementById("copyGemBtn").addEventListener("click", async () => {
       try {
-        const res = await fetch("./CHUYEN-SINH-PROMPT.md");
+        const res = await fetch("./gem-instructions.md");
         if (!res.ok) throw new Error("fetch failed");
-        const md = await res.text();
-        const match = md.match(/## PHẦN 1:[\s\S]*?```text\r?\n([\s\S]*?)\r?\n```/);
-        if (!match) throw new Error("pattern not found");
-        await copyText(match[1], "Đã copy đầy đủ Phần 1 (Lệnh Chuyển Sinh 10 Mục)!");
+        await copyText(await res.text(), "Đã copy Instructions cho Gem!");
       } catch {
-        await copyText(document.getElementById("part1Preview").textContent, "Đã copy bản rút gọn Phần 1 (mở CHUYEN-SINH-PROMPT.md để lấy bản đầy đủ).");
+        showToast("Chưa tải được file. Hãy chắc chắn đã upload gem-instructions.md lên cùng repo.", true);
       }
     });
   </script>
