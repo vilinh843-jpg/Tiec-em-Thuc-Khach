@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="vi" data-layer="surface">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đặc Khu Seongjin — Thiết Bị Sinh Tồn PDA &amp; Bản Đồ Phong Tỏa</title>
+  <style>
+    :root {
+      --bg: #EEF1F4;
+      --bg-subtle: #E1E7ED;
+      --card: #FFFFFF;
+      --fg: #14181F;
+      --muted: #4A5568;
+      --border: #C5D0DC;
+      --accent: #1D5B79;
+      --accent-fg: #FFFFFF;
+      --danger: #C92A2A;
+      --warn: #C06C14;
+      --ok: #237A4B;
+      --sta: #1E6B9B;
+      --food: #B76E11;
+      --water: #1971C2;
+      --exp: #5F3DC4;
+      --shadow: 0 2px 10px rgba(20, 24, 31, 0.07);
+      --ring: #1D5B79;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+    }
+
+    html[data-layer="rednet"] {
+      --bg: #0B090C;
+      --bg-subtle: #161118;
+      --card: #1B141D;
+      --fg: #F1F5F9;
+      --muted: #A39BB0;
+      --border: #3B2836;
+      --accent: #E63946;
+      --accent-fg: #FFFFFF;
+      --danger: #FF4D5A;
+      --warn: #F0983E;
+      --ok: #42B874;
+      --sta: #4DA3E8;
+      --food: #E89B3C;
+      --water: #54B4F5;
+      --exp: #B088F9;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+      --ring: #FF4D5A;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+
+    button:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--card);
+      border-bottom: 2px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .rec-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    html[data-layer="rednet"] .rec-dot {
+      box-shadow: 0 0 10px var(--danger);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .brand .sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-family: var(--font-mono);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--fg);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+    }
+
+    .btn.active, .btn-primary {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+    }
+
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 18px 20px 48px;
+    }
+
+    .drawer {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .drawer textarea {
+      width: 100%;
+      min-height: 150px;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      resize: vertical;
+    }
+
+    .drawer-actions {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .msg {
+      font-size: 0.85rem;
+      font-family: var(--font-mono);
+    }
+
+    .hidden { display: none !important; }
+
+    .hero-strip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .pill-danger {
+      background: rgba(230, 57, 70, 0.16);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .pill-warn {
+      background: rgba(217, 130, 43, 0.16);
+      color: var(--warn);
+      border-color: var(--warn);
+    }
+
+    .pill-ok {
+      background: rgba(35, 122, 75, 0.16);
+      color: var(--ok);
+      border-color: var(--ok);
+    }
+
+    .hud-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 920px) {
+      .hud-grid, .map-layout {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    .col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-combat {
+      border: 2px solid var(--danger);
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    .meter-group {
+      display: grid;
+      gap: 10px;
+    }
+
+    .meter-row {
+      display: grid;
+      gap: 4px;
+    }
+
+    .meter-label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .track {
+      height: 10px;
+      background: var(--bg-subtle);
+      border-radius: 5px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .fill {
+      height: 100%;
+      width: 0%;
+      transition: width 220ms ease;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-box .k {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .stat-box .v {
+      font-family: var(--font-mono);
+      font-size: 1.3rem;
+      font-weight: 700;
+      display: block;
+      margin: 2px 0;
+    }
+
+    .stat-box .b {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .kv-list {
+      display: grid;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .kv-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+    }
+
+    .kv-item span:first-child {
+      font-family: var(--font-mono);
+      color: var(--muted);
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+
+    .kv-item span:last-child {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .tag-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag-list li {
+      padding: 5px 10px;
+      border-radius: 5px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .bullet-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+      font-size: 0.88rem;
+    }
+
+    .rep-groups {
+      display: grid;
+      gap: 12px;
+    }
+
+    .rep-group-title {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .rep-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 8px;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.86rem;
+    }
+
+    .map-layout {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 18px;
+    }
+
+    .region-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      cursor: pointer;
+      display: block;
+    }
+
+    .region-btn.active {
+      border-color: var(--accent);
+      border-left: 4px solid var(--accent);
+      background: var(--bg-subtle);
+    }
+
+    .region-btn .r-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: block;
+    }
+
+    .region-btn .r-sub {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .area-grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .area-card {
+      padding: 12px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+
+    .area-card.here {
+      border: 2px solid var(--accent);
+    }
+
+    .area-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="rec-dot" aria-hidden="true"></span>
+      <div>
+        <h1>SEONGJIN PDA // VÀNH ĐAI ĐEN</h1>
+        <div class="sub" id="topSub">TẦNG BỀ MẶT · THIẾT BỊ SINH TỒN CÁ NHÂN</div>
+      </div>
+    </div>
+    <nav class="controls" aria-label="Điều khiển thiết bị">
+      <button type="button" class="btn active" id="tabHudBtn" aria-selected="true">Thiết Bị HUD (/hud)</button>
+      <button type="button" class="btn" id="tabMapBtn" aria-selected="false">Bản Đồ 7 Quận (/map)</button>
+      <button type="button" class="btn" id="layerToggleBtn" aria-label="Chuyển tầng không gian">Tầng: <span id="layerToggleLabel">Bề Mặt</span></button>
+      <button type="button" class="btn btn-primary" id="xmlDrawerBtn">Dán &lt;game_state&gt;</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="drawer hidden" id="xmlDrawer" aria-label="Nhập dữ liệu game_state XML">
+      <label for="xmlInput" style="display:block;font-family:var(--font-mono);font-size:0.85rem;font-weight:700;margin-bottom:6px;">
+        Dán khối &lt;game_state&gt;...&lt;/game_state&gt; cuối lượt chơi từ Google AI Studio hoặc Gemini Gem:
+      </label>
+      <textarea id="xmlInput" spellcheck="false"></textarea>
+      <div class="drawer-actions">
+        <button type="button" class="btn btn-primary" id="applyXmlBtn">Cập Nhật Trạng Thái</button>
+        <button type="button" class="btn" id="loadSampleBtn">Nạp Mẫu Giao Chiến Thực Khách</button>
+        <span class="msg" id="xmlMsg" role="status"></span>
+      </div>
+    </section>
+
+    <section class="hero-strip" aria-label="Tóm tắt nhân vật">
+      <div>
+        <h2 class="hero-name" id="charName">Kang Min-ho</h2>
+        <div style="font-size:0.86rem;color:var(--muted);" id="charRank">Nạn Nhân Sống Sót (Sơ) · Đặc điểm: Thính Giác Tuyệt Đối</div>
+      </div>
+      <div class="meta-pills">
+        <span class="pill" id="charTurn">Lượt 1</span>
+        <span class="pill" id="charLoc">Jungwon-gu &gt; Chung cư Hyundai Khu C</span>
+        <span class="pill" id="charTime">20:15</span>
+        <span class="pill" id="charNoise">Tiếng động: Yên ắng</span>
+        <span class="pill pill-ok" id="charSanBadge">SAN 80 · Tỉnh Táo</span>
+        <span class="pill" id="charVt">35 VT</span>
+        <span class="pill pill-danger hidden" id="charNsfwBadge">NSFW: OFF</span>
+      </div>
+    </section>
+
+    <!-- TAB 1: HUD -->
+    <section id="hudView">
+      <div class="hud-grid">
+        <div class="col">
+          <section class="card card-combat hidden" id="combatCard">
+            <h2 style="color:var(--danger);">[● CẢNH BÁO GIAO CHIẾN THỰC KHÁCH]</h2>
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <strong id="enemyName" style="font-size:1.05rem;">Thực Khách</strong>
+              <span class="pill pill-danger" id="combatMeta">Hiệp 1 · Phân Thân: 0</span>
+            </div>
+            <div class="meter-row">
+              <div class="meter-label">
+                <span>Máu Bản Thể (hp_core)</span>
+                <span id="enemyCoreVal">0/0</span>
+              </div>
+              <div class="track"><div class="fill" id="enemyCoreBar" style="background:var(--danger);"></div></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Chỉ Số Sinh Tồn Phàm Nhân</h2>
+            <div class="meter-group">
+              <div class="meter-row">
+                <div class="meter-label"><span>Máu Sinh Mạng (HP)</span><span id="hpVal">172/172</span></div>
+                <div class="track"><div class="fill" id="hpBar" style="background:var(--danger);"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-label"><span>Thể Lực Chiến Đấu (STA)</span><span id="staVal">130/130</span></div>
+                <div class="track"><div class="fill" id="staBar" style="background:var(--sta);"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-label"><span>Lý Trí (SAN — 4 Mốc)</span><span id="sanVal">80/100 (Tỉnh Táo)</span></div>
+                <div class="track"><div class="fill" id="sanBar" style="background:var(--ok);"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-label"><span>Độ No (Food)</span><span id="foodVal">85%</span></div>
+                <div class="track"><div class="fill" id="foodBar" style="background:var(--food);"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-label"><span>Độ Khát (Water)</span><span id="waterVal">85%</span></div>
+                <div class="track"><div class="fill" id="waterBar" style="background:var(--water);"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-label"><span>Kinh Nghiệm Sinh Tồn (EXP)</span><span id="expVal">0/50</span></div>
+                <div class="track"><div class="fill" id="expBar" style="background:var(--exp);"></div></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>5 Thuộc Tính &amp; Thưởng Xúc Xắc 1d20</h2>
+            <div class="stats-grid">
+              <div class="stat-box"><span class="k">THỂ CHẤT (STR)</span><span class="v" id="stThe">9</span><span class="b" id="stTheB">+4 · Giáp 4</span></div>
+              <div class="stat-box"><span class="k">KHÉO LÉO (DEX)</span><span class="v" id="stKheo">10</span><span class="b" id="stKheoB">+5 · Né 15</span></div>
+              <div class="stat-box"><span class="k">QUAN SÁT (PER)</span><span class="v" id="stQuan">11</span><span class="b" id="stQuanB">+5 · Dò mồi</span></div>
+              <div class="stat-box"><span class="k">Ý CHÍ (WIL)</span><span class="v" id="stYChi">10</span><span class="b" id="stYChiB">+5 · Kháng SAN</span></div>
+              <div class="stat-box"><span class="k">KỸ THUẬT (TEC)</span><span class="v" id="stKyThuat">9</span><span class="b" id="stKyThuatB">+4 · Giải phẫu</span></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Trang Bị, Dị Vật &amp; Thương Tích</h2>
+            <div class="kv-list">
+              <div class="kv-item"><span>VŨ KHÍ CHÍNH</span><span id="eqWeapon">Chưa trang bị</span></div>
+              <div class="kv-item"><span>BẢO HỘ CHIẾN THUẬT</span><span id="eqGear">Chưa trang bị</span></div>
+              <div class="kv-item"><span>DỊ VẬT ĐANG MANG</span><span id="eqAnomaly" style="color:var(--danger);">Chưa mang</span></div>
+              <div class="kv-item"><span>ĐỒNG HÀNH / GIAO KÈO</span><span id="eqBonds">Chưa có</span></div>
+              <div class="kv-item"><span>THƯƠNG TÍCH / DEBUFF</span><span id="eqDebuffs">Không</span></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Kỹ Năng Thực Chiến &amp; Bếp Giải Phẫu</h2>
+            <ul class="tag-list" id="skillsList"><li>Chưa có</li></ul>
+          </section>
+        </div>
+
+        <div class="col">
+          <section class="card">
+            <h2>Balo Vật Tư &amp; Đạn Dược (&lt;bag&gt;)</h2>
+            <ul class="tag-list" id="bagList"><li>Trống</li></ul>
+          </section>
+
+          <section class="card">
+            <h2>Nhiệm Vụ &amp; Đầu Mối Đang Theo</h2>
+            <ul class="bullet-list" id="questsList"><li>Chưa có</li></ul>
+          </section>
+
+          <section class="card">
+            <h2>Uy Tín 9 Thế Lực Đặc Khu Seongjin</h2>
+            <div class="rep-groups" id="repContainer"></div>
+          </section>
+
+          <section class="card">
+            <h2>Sổ Ghi Chép NPC (&lt;npc_ledger&gt;)</h2>
+            <ul class="bullet-list" id="npcList"><li>Chưa ghi nhận</li></ul>
+          </section>
+
+          <section class="card">
+            <h2>Trí Nhớ Phân Tầng (&lt;memory&gt;)</h2>
+            <ul class="bullet-list" id="memoryList"><li>Dán &lt;game_state&gt; để đồng bộ</li></ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: WORLD MAP -->
+    <section class="hidden" id="mapView">
+      <div class="map-layout">
+        <aside aria-label="Danh sách 7 Quận Đặc khu Seongjin" id="regionList"></aside>
+        <div class="card" id="regionDetail"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const REGIONS = [
+      {
+        id: "jungwon", aliases: ["jungwon", "quận 1"], name: "Quận 1: Jungwon-gu — Khu Dân Cư & Phố Đêm Cũ", tier: "Tier 1–2", role: "Vùng khởi đầu",
+        links: ["Cheongdam-dong", "Tuyến Tàu Ngầm Số 4", "Khu Y Tế Đại Học", "Khu Công Nghiệp Guro"],
+        areas: [
+          { name: "Chung cư Hyundai Khu C", aliases: ["hyundai", "khu c"], cap: "1", safe: "Cao", surface: "Tòa chung cư 15 tầng rào kín cổng sắt bằng xe hơi lật ngang, máy phát dầu chạy cầm chừng từ 18h đến 22h.", rednet: "Đèn hành lang nhấp nháy đỏ, từ ống thông gió nhà tắm vọng ra tiếng hàng xóm đã chết từ tháng trước gọi mở cửa." },
+          { name: "Phố Nướng BBQ Sinchon-ro", aliases: ["sinchon", "bbq"], cap: "1–2", safe: "Thấp", surface: "Dãy quán nướng thịt Hàn Quốc bàn ghế xô lệch, vỉ than lạnh ngắt và tủ mát còn sót rượu Soju cùng gia vị đóng gói.", rednet: "Đèn neon bảng hiệu tự sáng rực, khói thịt nướng thơm lừng bốc lên từ những căn bếp khóa trái của Thực Khách sơ cấp." },
+          { name: "Ngã Tư Cửa Hàng Tiện Lợi GS25", aliases: ["gs25", "cửa hàng tiện lợi"], cap: "1", safe: "Trung bình", surface: "Giao lộ ngập tờ rơi quân đội, kệ hàng tiện lợi bị vét gần cạn nhưng kho sau vẫn còn nước đóng chai và pin dự phòng.", rednet: "Màn hình máy tính tiền tự bật Kênh 0; những bóng người mặc đồng phục nhân viên đứng quay lưng nhai đồ sống." },
+          { name: "Khu Trại Tị Nạn Trường Cũ Seongjin", aliases: ["trường cũ", "trường trung học", "trại tị nạn"], cap: "2", safe: "Nguy hiểm", surface: "Khuôn viên trường trung học đã sơ tán sạch học sinh trước lệnh phong tỏa, từng là trại tập trung người lớn trước khi vỡ trận.", rednet: "Loa phát thanh sân trường lặp đi lặp lại bản tin phát cơm cứu trợ giả để lùa người sống vào nhà thi đấu khóa kín." }
+        ]
+      },
+      {
+        id: "cheongdam", aliases: ["cheongdam", "quận 2", "gangnam"], name: "Quận 2: Cheongdam-dong — Tháp Chaebol & Hầm Đỏ", tier: "Tier 2–4", role: "Quyền lực & Chợ đen",
+        links: ["Jungwon-gu", "Tuyến Tàu Ngầm Số 4", "Đảo Truyền Hình"],
+        areas: [
+          { name: "Tháp Đôi Cheonghwa Tower", aliases: ["cheonghwa tower", "tháp đôi"], cap: "2–3", safe: "Cao (VIP)", surface: "Tòa tháp 60 tầng sáng điện 24/7 nhờ trạm năng lượng riêng, lính đánh thuê tuần tra sảnh đá cẩm thạch.", rednet: "Camera an ninh đổi góc quay theo nhịp thở; tầng áp mái rò rỉ mùi rượu vang đỏ pha huyết tương ấm." },
+          { name: "Đại Lộ Hàng Hiệu Apgu-ro", aliases: ["apgu-ro", "đại lộ hàng hiệu"], cap: "2", safe: "Trung bình", surface: "Đại lộ thời trang vỡ kính trưng bày, nơi thợ săn tự do và tay buôn lậu hẹn trao đổi đạn dược giữa xác siêu xe.", rednet: "Đám ma-nơ-canh trong tủ kính đồng loạt quay mặt ra đường; Phân Thân Mồi ăn vận sành điệu đi lại nhử mồi." },
+          { name: "Chợ Đêm Hầm Đỗ Xe B3 (Hầm Đỏ)", aliases: ["hầm đỏ", "chợ đêm hầm đỏ", "b3"], cap: "3", safe: "Thấp", surface: "Tầng hầm đỗ xe khổng lồ bày bán súng độ, thuốc kháng sinh, Dị Vật và dịch vụ ngầm của băng Baekho-pa.", rednet: "Tiếng nhạc điện tử trầm đục che lấp tiếng rên ở container khóa kín; kẻ mua người bán đeo mặt nạ không rõ ai còn là người." },
+          { name: "Khách Sạn Penthouse (Nhà Hàng Michelin Đỏ)", aliases: ["penthouse", "michelin đỏ"], cap: "4", safe: "Rất nguy hiểm", surface: "Khách sạn 5 sao khóa thang máy từ tầng 40, bên ngoài tưởng như bỏ hoang không bóng người.", rednet: "Phòng đại tiệc thắp nến bạc lộng lẫy, nơi Thực Khách Quý Tộc và đám tài phiệt biến chất cùng thưởng thức bàn tiệc sống." }
+        ]
+      },
+      {
+        id: "tuyen_4", aliases: ["tuyen_4", "tuyến", "tàu ngầm", "quận 3"], name: "Quận 3: Tuyến Tàu Ngầm Số 4 — Mê Cung Lòng Đất", tier: "Tier 2–4", role: "Đường ngầm & Dội âm",
+        links: ["Jungwon-gu", "Cheongdam-dong", "Khu Y Tế", "Khu Công Nghiệp", "Cảng Noryang-hang"],
+        areas: [
+          { name: "Ga Trung Chuyển Jungang", aliases: ["ga jungang", "jungang"], cap: "2", safe: "Cao", surface: "Sân ga tầng B2 được chắn bằng toa tàu thép, thợ cơ khí vận hành xe goòng tay và bếp than sưởi ấm.", rednet: "Bảng điện tử giờ tàu chạy nhảy chữ đỏ báo chuyến tàu lúc 00:00 chở đầy hành khách không có khuôn mặt." },
+          { name: "Đường Hầm Chết Giữa Ga 404-405", aliases: ["404", "405", "đường hầm chết"], cap: "3", safe: "Nguy hiểm", surface: "Đoạn hầm ngập nước tới mắt cá với đoàn tàu trật bánh chắn ngang, tối đặc và dội âm gấp ba lần mặt đất.", rednet: "Tiếng bước chân của chính mình vọng lại chậm hơn nửa nhịp rồi biến thành giọng người quen gọi từ toa cuối." },
+          { name: "Trung Tâm Thương Mại Ngầm Seongjin", aliases: ["thương mại ngầm", "food-court"], cap: "3", safe: "Thấp", surface: "Hàng trăm sạp quần áo và khu food-court mốc ẩm dưới lòng đất, giàu vải vóc, dao kéo và bình gas mini.", rednet: "Đèn quầy ẩm thực bật sáng trưng, các Thực Khách bày đĩa thức ăn nóng hổi trên bàn nhựa chờ người đói bước vào." },
+          { name: "Hầm Phòng Không Quân Sự Cũ", aliases: ["hầm phòng không", "boong-ke"], cap: "4", safe: "Rất nguy hiểm", surface: "Boong-ke bê tông nối thông xuống đáy tuyến số 4, cửa thép dày khóa mã cơ học chứa quân nhu cũ.", rednet: "Vách bê tông phủ đầy mạng sợi cơ đỏ thẫm đập thình thịch như một dạ dày khổng lồ đang tiêu hóa kim loại." }
+        ]
+      },
+      {
+        id: "khu_y_te", aliases: ["khu_y_te", "y tế", "đại học", "quận 4"], name: "Quận 4: Khu Y Tế & Đại Học — Giải Phẫu & Huyết Thanh", tier: "Tier 3–5", role: "Cứu thương & Phòng lab",
+        links: ["Jungwon-gu", "Tuyến Tàu Ngầm Số 4"],
+        areas: [
+          { name: "Bệnh Viện Dã Chiến Chữ Thập Xám", aliases: ["chữ thập xám", "bệnh viện dã chiến"], cap: "3", safe: "Cao", surface: "Tòa Khoa Cấp Cứu cách ly bằng rèm khử khuẩn và đèn tia cực tím, nơi bác sĩ khâu vết thương và thu mua mẫu mô.", rednet: "Màn hình điện tâm đồ ở phòng trống tự vẽ sóng phẳng rồi nhấp nháy dòng chữ mời bác sĩ xuống nhà xác dùng bữa." },
+          { name: "Khu Nội Trú Cũ Khoa Giải Phẫu", aliases: ["khoa giải phẫu", "khu nội trú"], cap: "3–4", safe: "Nguy hiểm", surface: "Tòa tháp nội trú 12 tầng bị bỏ ngỏ, kho dược tầng 5 vẫn còn morphin, thuốc an thần và dao mổ chuẩn.", rednet: "Thực Khách khoác áo blouse trắng đẩy xe tiêm dọc hành lang, vừa gõ kẹp phẫu thuật vừa đọc đúng bệnh án con mồi." },
+          { name: "Viện Nghiên Cứu Sinh Học Cheonghwa", aliases: ["viện nghiên cứu", "sinh học cheonghwa"], cap: "4–5", safe: "Rất nguy hiểm", surface: "Khu phòng lab cấp 4 khóa sinh trắc học, sân trước ngổn ngang xác xe bọc thép thu hồi tài liệu thất bại.", rednet: "Các lồng kính nuôi cấy vỡ toạc, phát ra màn sương bào tử đậm đặc kích hoạt ký ức chấn thương sâu nhất." }
+        ]
+      },
+      {
+        id: "khu_cong_nghiep", aliases: ["khu_cong_nghiep", "công nghiệp", "guro", "quận 5"], name: "Quận 5: Khu Công Nghiệp Guro — Cơ Khí & Vành Đai", tier: "Tier 3–5", role: "Độ vũ khí & Tường thép",
+        links: ["Jungwon-gu", "Tuyến Tàu Ngầm Số 4", "Cảng Noryang-hang"],
+        areas: [
+          { name: "Xưởng Cơ Khí Tự Trị Han-il", aliases: ["han-il", "xưởng cơ khí"], cap: "3", safe: "Trung bình", surface: "Nhà xưởng mái tôn rền tiếng máy tiện chạy dầu diesel, nơi thợ nguội nhồi lại vỏ đạn và hàn nỏ bắn lao thép.", rednet: "Tia lửa hàn đổi sang màu xanh lục lạnh; những chiếc bóng trên tường xưởng tự cử động tách rời khỏi thợ máy." },
+          { name: "Kho Đông Lạnh Thực Phẩm Seongjin", aliases: ["kho đông lạnh"], cap: "4", safe: "Rất nguy hiểm", surface: "Tổ hợp kho lạnh âm 20 độ C từng trữ thịt nhập khẩu, hơi lạnh phả ra tận mặt đường nhựa.", rednet: "Hàng trăm móc treo thịt đồng loạt đung đưa theo tiếng nhạc giao hưởng phát ra từ phòng điều nhiệt của Boss Đồ Tể." },
+          { name: "Nhà Máy Hóa Chất & Lò Đốt Rác", aliases: ["hóa chất", "lò đốt"], cap: "4", safe: "Nguy hiểm", surface: "Khu bồn chứa axit công nghiệp, vôi sống và nhiên liệu lỏng để chế bom cháy khắc chế Phân Thân Mồi.", rednet: "Khói lò đốt cuộn thành hình mặt người trên bầu trời xám, mưa tro bụi mang mùi mỡ cháy khét lẹt." },
+          { name: "Trạm Gác Vành Đai Quân Sự Số 7", aliases: ["trạm gác", "số 7", "vành đai quân sự"], cap: "4–5", safe: "Nguy hiểm", surface: "Vùng đệm bê tông dưới chân tường thép 18m; súng máy cảm biến nhiệt quét tự động và đám lính đào ngũ buôn lậu đạn.", rednet: "Loa phóng thanh trên tường thép nhiễu sóng, trộn lệnh bắn bỏ với tiếng cười nhạo của Thực Khách giả giọng chỉ huy." }
+        ]
+      },
+      {
+        id: "noryang_hang", aliases: ["noryang_hang", "noryang", "cảng", "quận 6"], name: "Quận 6: Cảng Noryang-hang — Chợ Thủy Sản & Biển Sương", tier: "Tier 4–6", role: "Hải cảng & Tàu mắc cạn",
+        links: ["Tuyến Tàu Ngầm Số 4", "Khu Công Nghiệp", "Đảo Truyền Hình"],
+        areas: [
+          { name: "Bến Tàu Đánh Cá Cố Thủ", aliases: ["bến tàu cá", "bến tàu đánh cá"], cap: "4", safe: "Trung bình", surface: "Cụm tàu cá vỏ thép neo sát nhau thành pháo đài nổi, giàu muối hạt, cá khô, dây cáp và súng bắn lao.", rednet: "Mặt nước cảng đặc quánh màu rượu vang; dưới mạn thuyền vang lên tiếng gõ boong đều đặn xin lên tàu sưởi ấm." },
+          { name: "Chợ Thủy Sản Noryang-jin Phế Tích", aliases: ["chợ thủy sản", "noryang-jin"], cap: "4–5", safe: "Rất nguy hiểm", surface: "Nhà lồng chợ cá rộng mênh mông với hàng nghìn bể kính sục khí và bàn thớt inox lạnh buốt.", rednet: "Thực Khách Hải Sản giữ con mồi sống trong bể nước muối pha dịch tê liệt để giữ thớ thịt giòn tươi trước khi lóc." },
+          { name: "Tàu Chở Hàng Mắc Cạn MV-Poseidon", aliases: ["poseidon", "tàu mv-poseidon"], cap: "5", safe: "Rất nguy hiểm", surface: "Tàu container trọng tải lớn nằm nghiêng ngoài đê chắn sóng, lời đồn chứa xuồng vượt phong tỏa.", rednet: "Thân tàu sắt rỉ biến thành bàn tiệc hải trình của Boss Thực Khách Thủy Triều và bầy phân thân sương muối." }
+        ]
+      },
+      {
+        id: "dao_truyen_hinh", aliases: ["dao_truyen_hinh", "truyền hình", "hố sụt", "mbs", "quận 7"], name: "Quận 7: Đảo Truyền Hình & Hố Sụt Tâm Dịch", tier: "Tier 5–6", role: "Tổng đàn Kênh 0 & Boss Cuối",
+        links: ["Cheongdam-dong", "Cảng Noryang-hang"],
+        areas: [
+          { name: "Quảng Trường Màn Hình LED Truyền Thông", aliases: ["màn hình led", "quảng trường"], cap: "5", safe: "Rất nguy hiểm", surface: "Quảng trường bao quanh bởi 12 cao ốc gắn màn hình LED khổng lồ đã nứt vỡ, ngổn ngang xe truyền hình lưu động.", rednet: "Cả 12 màn hình đồng loạt chiếu trực tiếp vị trí người chơi từ trên cao kèm hàng vạn dòng bình luận đòi ăn thịt." },
+          { name: "Tòa Tháp Đài Truyền Hình MBS", aliases: ["mbs", "tòa tháp mbs", "tháp truyền hình"], cap: "5–6", safe: "Cấm địa", surface: "Tháp phát sóng cao nhất thành phố quấn đầy cáp sinh học đỏ sẫm bơm tín hiệu cho toàn mạng Red-Net.", rednet: "Đại bản doanh Hội Thực Thần và trường quay Mukbang trung tâm, nơi mỗi tầng là một phòng thu giải phẫu sống." },
+          { name: "Hố Sụt Tâm Dịch Dưới Đáy Sông", aliases: ["hố sụt", "tâm dịch"], cap: "6", safe: "Cấm địa", surface: "Vực sụt khổng lồ làm cạn nhánh sông lộ ra cấu trúc phòng lab ngầm vỡ nát hòa lẫn đá cổ.", rednet: "Nhà hàng cuối cùng dưới đáy vực đỏ rực bào tử — nơi Chủ Tiệc Kênh 0 bày sẵn ghế trống đợi kẻ sống sót mạnh nhất." }
+        ]
+      }
+    ];
+
+    const FACTIONS = [
+      { group: "Trật Tự & Cứu Trợ", items: [
+        { key: "quan_doi", label: "Bộ Chỉ Huy Vành Đai Đen" },
+        { key: "benh_vien", label: "Liên Minh Y Tế Chữ Thập Xám" },
+        { key: "dan_phong", label: "Hội Đồng Tự Vệ Jungwon" }
+      ]},
+      { group: "Trung Lập & Chợ Đen", items: [
+        { key: "cheonghwa", label: "Ban An Ninh Tập Đoàn Cheonghwa" },
+        { key: "baekho", label: "Băng Baekho-pa (Hầm Đỏ)" },
+        { key: "tho_may", label: "Công Đoàn Tuyến 4 & Han-il" }
+      ]},
+      { group: "Cực Đoan & Kênh 0", items: [
+        { key: "thuc_than", label: "Giáo Phái Hội Thực Thần" },
+        { key: "kenh_khong", label: "Mạng Lưới Sản Xuất Kênh 0" },
+        { key: "huyet_thuc", label: "Đội Thu Thập Huyết Thực" }
+      ]}
+    ];
+
+    const SAMPLE_XML = `<game_state turn="12">
+  <loc region="Jungwon-gu" area="Phố Nướng BBQ Sinchon-ro" layer="Sóng Đỏ" time="23:40" noise="Động nhẹ" />
+  <char name="Kang Min-ho" mode="Chuẩn" age="29" trait="Thính Giác Tuyệt Đối" title="Thợ Săn Ngõ Đêm" rank="Kẻ Nhặt Rác Vành Đai (Quen Việc)" exp="75/120" hp="168/228" sta="94/155" food="62" water="58" san="44" state="Nhạy Cảm" vt="82" />
+  <stats the="11" kheo="12" quan="13" y_chi="10" ky_thuat="10" />
+  <equip weapon="Súng Ngắn Quân Dụng K5 (9mm)" gear="Áo Khoác Da Gia Cố Tấm Nhựa" anomaly="Mic Thu Âm ASMR Rỉ Máu" />
+  <bonds ally="Bác sĩ Seo Ji-yeon (hợp tác mẫu mô)" pact="Chưa có" />
+  <debuffs active="Ám Khói Bào Tử (-2 Khéo Léo khi bắn xa, còn 2 lượt)" />
+  <combat enemy="Streamer Phòng Thu Mukbang (BJ Mặt Cười)" hp_core="58/95" clones="1 nghi vấn" noise="Động nhẹ" round="2" />
+  <rep quan_doi="5" benh_vien="30" dan_phong="25" cheonghwa="-10" baekho="10" tho_may="15" thuc_than="-25" kenh_khong="-15" huyet_thuc="0" />
+  <skills>Điểm Xạ Kìm Nhịp Thở (Cấp 1) · Cận Chiến Dao Lóc (Cấp 1) · Quét Tần Số Phá Giả Giọng (Cấp 2) · Lóc Mô Chuẩn Xác (Cấp 1)</skills>
+  <bag>9x Đạn 9mm, Đèn Pin Tia UV, 1x Bom Cháy Molotov Tự Chế, 1x Đồ Hộp Thịt Nguội Quân Dụng, 1x Băng Gạc &amp; Cồn Sát Khuẩn, Túi Thanh Quản Giả Thanh</bag>
+  <quests>Phá phòng thu Mukbang tầng 2 Sinchon-ro | Mang mẫu hạch thanh quản về cho Bác sĩ Seo Ji-yeon</quests>
+  <npc_ledger>Park Cheol-min: tin cậy · giữ cổng Khu C | Seo Ji-yeon: thiện cảm · chờ mẫu mô cấp 2</npc_ledger>
+  <memory>[Cốt lõi] Giữ thẻ nhớ mật Cheonghwa đêm phong tỏa | [Gần đây] Bật Mic ASMR xóa 1 Phân Thân giả khóc tại quán nướng Sinchon-ro</memory>
+</game_state>`;
+
+    let currentState = null;
+    let selectedRegionId = "jungwon";
+
+    function pct(cur, max) {
+      if (!max || max <= 0) return 0;
+      return Math.max(0, Math.min(100, Math.round((cur / max) * 100)));
+    }
+
+    function parseRatio(str) {
+      const m = String(str || "0/0").match(/(-?\d+)\s*\/\s*(\d+)/);
+      return m ? [Number(m[1]), Number(m[2])] : [0, 0];
+    }
+
+    function repTier(n) {
+      if (n <= -20) return { label: "Truy Sát", cls: "pill-danger" };
+      if (n < 20) return { label: "Cảnh Giác", cls: "" };
+      if (n < 50) return { label: "Quen Mặt", cls: "pill-ok" };
+      if (n < 90) return { label: "Cốt Cán", cls: "pill-warn" };
+      return { label: "Đặc Quyền", cls: "pill-ok" };
+    }
+
+    function sanitizeGameStateXml(rawXml) {
+      return rawXml
+        .replace(/&(?!amp;|lt;|gt;|quot;|apos;)/g, (m, offset, str) => /^&#(\d+|x[0-9a-fA-F]+);/.test(str.slice(offset)) ? "&" : "&amp;")
+        .replace(/="([^"]*)"/g, (_, v) => `="${v.replace(/</g, "&lt;")}"`)
+        .replace(/<(?![\/!]?[a-zA-Z_])/g, "&lt;");
+    }
+
+    function matchRegion(regionObj, locRegionText) {
+      const q = String(locRegionText || "").toLowerCase();
+      if (!q) return false;
+      return regionObj.aliases.some(al => q.includes(al)) || regionObj.name.toLowerCase().includes(q);
+    }
+
+    function matchArea(areaObj, locAreaText) {
+      const q = String(locAreaText || "").toLowerCase();
+      if (!q) return false;
+      const full = areaObj.name.toLowerCase();
+      return q.includes(full.slice(0, 12)) || full.includes(q) || (areaObj.aliases || []).some(al => q.includes(al));
+    }
+
+    function parseGameState(rawText) {
+      const match = String(rawText || "").match(/<game_state\b[\s\S]*?<\/game_state>/i);
+      if (!match) throw new Error("Không tìm thấy khối <game_state>...</game_state>.");
+      const safeXml = sanitizeGameStateXml(match[0]);
+      const doc = new DOMParser().parseFromString(safeXml, "application/xml");
+      if (doc.querySelector("parsererror")) {
+        throw new Error("Cú pháp XML trong <game_state> bị lỗi (kiểm tra dấu ngoặc kép hoặc thẻ đóng).");
+      }
+      const root = doc.querySelector("game_state");
+      const attr = (sel, key, fallback = "") => root.querySelector(sel)?.getAttribute(key) ?? fallback;
+      const txt = (sel) => (root.querySelector(sel)?.textContent || "").trim();
+      const splitRe = (s, re) => s ? s.replace(/[\r\n]+/g, ";").split(re).map(x => x.trim()).filter(Boolean) : [];
+
+      const combatEl = root.querySelector("combat");
+      const nsfwEl = root.querySelector("nsfw");
+      const repEl = root.querySelector("rep");
+      const rep = {};
+      FACTIONS.forEach(g => g.items.forEach(f => {
+        rep[f.key] = Number(repEl?.getAttribute(f.key) || 0);
+      }));
+
+      return {
+        turn: root.getAttribute("turn") || "1",
+        loc: {
+          region: attr("loc", "region", "Jungwon-gu"),
+          area: attr("loc", "area", "Chung cư Hyundai Khu C"),
+          layer: attr("loc", "layer", "Bề Mặt"),
+          time: attr("loc", "time", "20:00"),
+          noise: attr("loc", "noise", "Yên ắng")
+        },
+        char: {
+          name: attr("char", "name", "Người Sống Sót"),
+          age: attr("char", "age", "25"),
+          trait: attr("char", "trait", "Chưa rõ"),
+          title: attr("char", "title", "Người Sống Sót"),
+          rank: attr("char", "rank", "Nạn Nhân Sống Sót (Sơ)"),
+          exp: attr("char", "exp", "0/50"),
+          hp: attr("char", "hp", "150/150"),
+          sta: attr("char", "sta", "100/100"),
+          food: Number(attr("char", "food", "85")),
+          water: Number(attr("char", "water", "85")),
+          san: Number(attr("char", "san", "80")),
+          state: attr("char", "state", "Tỉnh Táo"),
+          vt: attr("char", "vt", "35")
+        },
+        stats: {
+          the: Number(attr("stats", "the", "9")),
+          kheo: Number(attr("stats", "kheo", "9")),
+          quan: Number(attr("stats", "quan", "9")),
+          y_chi: Number(attr("stats", "y_chi", "9")),
+          ky_thuat: Number(attr("stats", "ky_thuat", "9"))
+        },
+        equip: {
+          weapon: attr("equip", "weapon", "Chưa trang bị"),
+          gear: attr("equip", "gear", "Chưa trang bị"),
+          anomaly: attr("equip", "anomaly", "Chưa mang")
+        },
+        bonds: {
+          ally: attr("bonds", "ally", "Chưa có"),
+          pact: attr("bonds", "pact", "Chưa có")
+        },
+        debuffs: attr("debuffs", "active", "Không"),
+        nsfw: nsfwEl ? {
+          level: nsfwEl.getAttribute("level") || "on",
+          thread: nsfwEl.getAttribute("thread") || ""
+        } : null,
+        combat: combatEl ? {
+          enemy: combatEl.getAttribute("enemy") || "Thực Khách",
+          hp_core: combatEl.getAttribute("hp_core") || "0/0",
+          clones: combatEl.getAttribute("clones") || "0",
+          noise: combatEl.getAttribute("noise") || "",
+          round: combatEl.getAttribute("round") || "1"
+        } : null,
+        rep,
+        skills: splitRe(txt("skills"), /\s*[·,;]\s*/),
+        bag: splitRe(txt("bag"), /\s*[,;]\s*/),
+        quests: splitRe(txt("quests"), /\s*[|;]\s*/),
+        npc_ledger: splitRe(txt("npc_ledger"), /\s*[|;]\s*/),
+        memory: splitRe(txt("memory"), /\s*[|;]\s*/)
+      };
+    }
+
+    function setLayer(layerKey) {
+      document.documentElement.setAttribute("data-layer", layerKey);
+      const isRed = layerKey === "rednet";
+      document.getElementById("layerToggleLabel").textContent = isRed ? "● Sóng Đỏ CH.0" : "Bề Mặt";
+      document.getElementById("topSub").textContent = isRed
+        ? "● LIVE RED-NET CH.0 · CẢNH BÁO SƯƠNG BÀO TỬ & PHÂN THÂN"
+        : "TẦNG BỀ MẶT · THIẾT BỊ SINH TỒN CÁ NHÂN";
+      renderMap();
+    }
+
+    function renderList(elId, items, emptyText) {
+      const el = document.getElementById(elId);
+      el.innerHTML = "";
+      (items.length ? items : [emptyText]).forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        el.appendChild(li);
+      });
+    }
+
+    function renderHud(s) {
+      currentState = s;
+      document.getElementById("charName").textContent = `${s.char.name} (${s.char.age}t)`;
+      document.getElementById("charRank").textContent = `${s.char.rank} · Đặc điểm: ${s.char.trait}`;
+      document.getElementById("charTurn").textContent = `Lượt ${s.turn}`;
+      document.getElementById("charLoc").textContent = `${s.loc.region} > ${s.loc.area}`;
+      document.getElementById("charTime").textContent = s.loc.time;
+      document.getElementById("charNoise").textContent = `Tiếng động: ${s.loc.noise}`;
+      document.getElementById("charVt").textContent = `${s.char.vt} VT`;
+
+      const sanBadge = document.getElementById("charSanBadge");
+      sanBadge.textContent = `SAN ${s.char.san} · ${s.char.state}`;
+      sanBadge.className = "pill " + (s.char.san >= 70 ? "pill-ok" : s.char.san >= 30 ? "pill-warn" : "pill-danger");
+
+      const nsfwBadge = document.getElementById("charNsfwBadge");
+      if (s.nsfw) {
+        nsfwBadge.textContent = `NSFW: ${s.nsfw.level.toUpperCase()}`;
+        nsfwBadge.classList.remove("hidden");
+      } else {
+        nsfwBadge.classList.add("hidden");
+      }
+
+      const [hpC, hpM] = parseRatio(s.char.hp);
+      document.getElementById("hpVal").textContent = s.char.hp;
+      document.getElementById("hpBar").style.width = `${pct(hpC, hpM)}%`;
+
+      const [staC, staM] = parseRatio(s.char.sta);
+      document.getElementById("staVal").textContent = s.char.sta;
+      document.getElementById("staBar").style.width = `${pct(staC, staM)}%`;
+
+      document.getElementById("sanVal").textContent = `${s.char.san}/100 (${s.char.state})`;
+      const sanBar = document.getElementById("sanBar");
+      sanBar.style.width = `${pct(s.char.san, 100)}%`;
+      sanBar.style.background = s.char.san >= 70 ? "var(--ok)" : s.char.san >= 30 ? "var(--warn)" : "var(--danger)";
+
+      document.getElementById("foodVal").textContent = `${s.char.food}%`;
+      document.getElementById("foodBar").style.width = `${pct(s.char.food, 100)}%`;
+
+      document.getElementById("waterVal").textContent = `${s.char.water}%`;
+      document.getElementById("waterBar").style.width = `${pct(s.char.water, 100)}%`;
+
+      const [expC, expM] = parseRatio(s.char.exp);
+      document.getElementById("expVal").textContent = s.char.exp;
+      document.getElementById("expBar").style.width = `${pct(expC, expM)}%`;
+
+      const b = (n) => `+${Math.floor(n / 2)}`;
+      document.getElementById("stThe").textContent = s.stats.the;
+      document.getElementById("stTheB").textContent = `${b(s.stats.the)} · Giáp ${Math.floor(s.stats.the / 2)}`;
+      document.getElementById("stKheo").textContent = s.stats.kheo;
+      document.getElementById("stKheoB").textContent = `${b(s.stats.kheo)} · Né ${10 + Math.floor(s.stats.kheo / 2)}`;
+      document.getElementById("stQuan").textContent = s.stats.quan;
+      document.getElementById("stQuanB").textContent = `${b(s.stats.quan)} · Dò mồi`;
+      document.getElementById("stYChi").textContent = s.stats.y_chi;
+      document.getElementById("stYChiB").textContent = `${b(s.stats.y_chi)} · Kháng SAN`;
+      document.getElementById("stKyThuat").textContent = s.stats.ky_thuat;
+      document.getElementById("stKyThuatB").textContent = `${b(s.stats.ky_thuat)} · Giải phẫu`;
+
+      document.getElementById("eqWeapon").textContent = s.equip.weapon;
+      document.getElementById("eqGear").textContent = s.equip.gear;
+      document.getElementById("eqAnomaly").textContent = s.equip.anomaly;
+      document.getElementById("eqBonds").textContent = s.bonds.pact !== "Chưa có" ? `${s.bonds.ally} · ${s.bonds.pact}` : s.bonds.ally;
+      document.getElementById("eqDebuffs").textContent = s.debuffs;
+
+      const combatCard = document.getElementById("combatCard");
+      if (s.combat) {
+        combatCard.classList.remove("hidden");
+        document.getElementById("enemyName").textContent = s.combat.enemy;
+        document.getElementById("combatMeta").textContent = `Hiệp ${s.combat.round} · Phân Thân: ${s.combat.clones}`;
+        const [cCur, cMax] = parseRatio(s.combat.hp_core);
+        document.getElementById("enemyCoreVal").textContent = s.combat.hp_core;
+        document.getElementById("enemyCoreBar").style.width = `${pct(cCur, cMax)}%`;
+      } else {
+        combatCard.classList.add("hidden");
+      }
+
+      const repBox = document.getElementById("repContainer");
+      repBox.innerHTML = "";
+      FACTIONS.forEach(group => {
+        const wrap = document.createElement("div");
+        const title = document.createElement("div");
+        title.className = "rep-group-title";
+        title.textContent = group.group;
+        wrap.appendChild(title);
+        group.items.forEach(f => {
+          const val = s.rep[f.key] || 0;
+          const t = repTier(val);
+          const row = document.createElement("div");
+          row.className = "rep-row";
+          const nameSpan = document.createElement("span");
+          nameSpan.textContent = f.label;
+          const badgeSpan = document.createElement("span");
+          badgeSpan.className = `pill ${t.cls}`.trim();
+          badgeSpan.textContent = `${val >= 0 ? "+" + val : val} · ${t.label}`;
+          row.appendChild(nameSpan);
+          row.appendChild(badgeSpan);
+          wrap.appendChild(row);
+        });
+        repBox.appendChild(wrap);
+      });
+
+      renderList("skillsList", s.skills, "Chưa học kỹ năng");
+      renderList("bagList", s.bag, "Balo trống");
+      renderList("questsList", s.quests, "Chưa có nhiệm vụ");
+      renderList("npcList", s.npc_ledger, "Chưa gặp NPC");
+      renderList("memoryList", s.memory, "Chưa có ký ức");
+
+      const matchedRegion = REGIONS.find(r => matchRegion(r, s.loc.region))
+        || REGIONS.find(r => r.areas.some(a => matchArea(a, s.loc.area)));
+      if (matchedRegion) selectedRegionId = matchedRegion.id;
+      setLayer(s.loc.layer.toLowerCase().includes("đỏ") || s.char.san <= 29 ? "rednet" : "surface");
+    }
+
+    function renderMap() {
+      const listEl = document.getElementById("regionList");
+      const detailEl = document.getElementById("regionDetail");
+      const isRed = document.documentElement.getAttribute("data-layer") === "rednet";
+      listEl.innerHTML = "";
+
+      REGIONS.forEach(r => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "region-btn" + (r.id === selectedRegionId ? " active" : "");
+        const t = document.createElement("span");
+        t.className = "r-title";
+        t.textContent = r.name;
+        const sub = document.createElement("span");
+        sub.className = "r-sub";
+        sub.textContent = `${r.tier} · ${r.role}`;
+        btn.appendChild(t);
+        btn.appendChild(sub);
+        btn.addEventListener("click", () => {
+          selectedRegionId = r.id;
+          renderMap();
+        });
+        listEl.appendChild(btn);
+      });
+
+      const active = REGIONS.find(r => r.id === selectedRegionId) || REGIONS[0];
+      detailEl.innerHTML = "";
+
+      const h2 = document.createElement("h2");
+      h2.textContent = `${active.name} [${isRed ? "● TẦNG SÓNG ĐỎ CH.0" : "TẦNG BỀ MẶT"}]`;
+      detailEl.appendChild(h2);
+
+      const linkLine = document.createElement("p");
+      linkLine.style.fontSize = "0.86rem";
+      linkLine.style.color = "var(--muted)";
+      linkLine.textContent = `Tuyến kết nối: ${active.links.join(" ↔ ")}`;
+      detailEl.appendChild(linkLine);
+
+      const grid = document.createElement("div");
+      grid.className = "area-grid";
+      active.areas.forEach(a => {
+        const isHere = currentState && matchArea(a, currentState.loc.area);
+        const box = document.createElement("div");
+        box.className = "area-card" + (isHere ? " here" : "");
+
+        const head = document.createElement("div");
+        head.className = "area-head";
+        const title = document.createElement("span");
+        title.textContent = a.name + (isHere ? " [VỊ TRÍ HIỆN TẠI]" : "");
+        const meta = document.createElement("span");
+        meta.className = "pill";
+        meta.textContent = `Cấp ${a.cap} · An toàn: ${a.safe}`;
+        head.appendChild(title);
+        head.appendChild(meta);
+
+        const desc = document.createElement("div");
+        desc.style.fontSize = "0.9rem";
+        desc.textContent = isRed ? a.rednet : a.surface;
+
+        box.appendChild(head);
+        box.appendChild(desc);
+        grid.appendChild(box);
+      });
+      detailEl.appendChild(grid);
+    }
+
+    document.getElementById("tabHudBtn").addEventListener("click", () => {
+      document.getElementById("hudView").classList.remove("hidden");
+      document.getElementById("mapView").classList.add("hidden");
+      document.getElementById("tabHudBtn").classList.add("active");
+      document.getElementById("tabMapBtn").classList.remove("active");
+    });
+
+    document.getElementById("tabMapBtn").addEventListener("click", () => {
+      document.getElementById("mapView").classList.remove("hidden");
+      document.getElementById("hudView").classList.add("hidden");
+      document.getElementById("tabMapBtn").classList.add("active");
+      document.getElementById("tabHudBtn").classList.remove("active");
+      renderMap();
+    });
+
+    document.getElementById("layerToggleBtn").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-layer");
+      setLayer(cur === "rednet" ? "surface" : "rednet");
+    });
+
+    document.getElementById("xmlDrawerBtn").addEventListener("click", () => {
+      document.getElementById("xmlDrawer").classList.toggle("hidden");
+    });
+
+    document.getElementById("loadSampleBtn").addEventListener("click", () => {
+      document.getElementById("xmlInput").value = SAMPLE_XML;
+      document.getElementById("xmlMsg").textContent = "Đã nạp mẫu giao chiến Sinchon-ro — bấm Cập Nhật Trạng Thái.";
+    });
+
+    document.getElementById("applyXmlBtn").addEventListener("click", () => {
+      const msg = document.getElementById("xmlMsg");
+      try {
+        const parsed = parseGameState(document.getElementById("xmlInput").value);
+        renderHud(parsed);
+        msg.style.color = "var(--ok)";
+        msg.textContent = `Đồng bộ thành công Lượt ${parsed.turn} (${parsed.char.name}).`;
+      } catch (err) {
+        msg.style.color = "var(--danger)";
+        msg.textContent = err.message;
+      }
+    });
+
+    document.getElementById("xmlInput").value = SAMPLE_XML;
+    renderHud(parseGameState(SAMPLE_XML));
+  </script>
+</body>
+</html>
