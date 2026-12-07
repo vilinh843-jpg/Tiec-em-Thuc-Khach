@@ -1,36 +1,48 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-layer="surface">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Đặc Khu Seongjin: Tiệc Đêm Thực Khách — Hướng Dẫn &amp; Cài Đặt</title>
+  <title>Đặc Khu Seongjin: Tiệc Đêm Thực Khách — Cổng Hướng Dẫn Người Chơi</title>
   <style>
     :root {
-      --bg: #0A0B0E;
-      --bg-elev: #12151C;
-      --card: #171B24;
+      --bg: #EEF1F4;
+      --bg-alt: #E1E7ED;
+      --card: #FFFFFF;
+      --fg: #14181F;
+      --muted: #4A5568;
+      --border: #C5D0DC;
+      --accent: #B91C1C;
+      --accent-hover: #991B1B;
+      --accent-fg: #FFFFFF;
+      --steel: #1D5B79;
+      --ok: #237A4B;
+      --shadow: 0 4px 20px rgba(20, 24, 31, 0.08);
+      --ring: #B91C1C;
+      --font-display: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+    }
+
+    html[data-layer="rednet"] {
+      --bg: #0B090C;
+      --bg-alt: #151118;
+      --card: #1B141D;
       --fg: #F1F5F9;
-      --muted: #94A3B8;
-      --border: #283042;
+      --muted: #A39BB0;
+      --border: #3B2836;
       --accent: #E63946;
       --accent-hover: #FF4D5A;
-      --cyan: #38BDF8;
-      --ok: #34D399;
-      --warn: #FBBF24;
-      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-      --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+      --accent-fg: #FFFFFF;
+      --steel: #60A5FA;
+      --ok: #42B874;
+      --shadow: 0 6px 26px rgba(0, 0, 0, 0.58);
+      --ring: #E63946;
     }
 
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -38,59 +50,33 @@
       color: var(--fg);
       font-family: var(--font-sans);
       font-size: 16px;
-      line-height: 1.6;
+      line-height: 1.65;
+      transition: background-color 240ms ease, color 240ms ease;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        transition: none !important;
-        animation: none !important;
-      }
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
     }
 
-    a {
-      color: var(--cyan);
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
 
-    a:hover {
-      text-decoration: underline;
-    }
-
-    button:focus-visible,
-    a:focus-visible {
-      outline: 2px solid var(--accent);
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--ring);
       outline-offset: 2px;
     }
 
-    .warning-strip {
-      background: linear-gradient(90deg, #6B111A, #B91C1C, #6B111A);
-      color: #FFF;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      text-align: center;
-      padding: 6px 12px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .navbar {
+    .nav {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(10, 11, 14, 0.94);
-      backdrop-filter: blur(8px);
+      z-index: 30;
+      background: var(--card);
       border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
     }
 
     .nav-inner {
-      max-width: 1180px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 12px 20px;
       display: flex;
@@ -100,22 +86,25 @@
       gap: 12px;
     }
 
-    .logo {
+    .brand {
       display: flex;
       align-items: center;
       gap: 10px;
       font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--fg);
-      letter-spacing: 0.04em;
+      font-weight: 800;
+      font-size: 1.02rem;
+      letter-spacing: 0.03em;
     }
 
-    .dot {
+    .rec-dot {
       width: 10px;
       height: 10px;
       border-radius: 50%;
       background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    html[data-layer="rednet"] .rec-dot {
       box-shadow: 0 0 10px var(--accent);
     }
 
@@ -123,105 +112,38 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 14px;
-      font-size: 0.88rem;
-    }
-
-    .nav-links a {
-      color: var(--muted);
+      gap: 16px;
+      font-size: 0.9rem;
       font-weight: 600;
-    }
-
-    .nav-links a:hover {
-      color: var(--fg);
-      text-decoration: none;
-    }
-
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 28px 20px 72px;
-    }
-
-    .hero {
-      background: radial-gradient(circle at top right, rgba(230, 57, 70, 0.16), transparent 55%), var(--bg-elev);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 12px;
-      padding: 32px 28px;
-      margin-bottom: 32px;
-    }
-
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .badge {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 4px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      color: var(--fg);
-    }
-
-    .badge-red {
-      background: rgba(230, 57, 70, 0.18);
-      border-color: var(--accent);
-      color: #FF8A93;
-    }
-
-    .hero h1 {
-      margin: 0 0 10px;
-      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
-      line-height: 1.2;
-    }
-
-    .hero p {
-      margin: 0 0 22px;
       color: var(--muted);
-      max-width: 780px;
     }
 
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-    }
+    .nav-links a:hover { color: var(--accent); }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      min-height: 44px;
-      padding: 10px 18px;
-      border-radius: 8px;
+      min-height: 42px;
+      padding: 9px 18px;
+      border-radius: 7px;
       border: 1px solid var(--border);
-      background: var(--card);
+      background: var(--bg-alt);
       color: var(--fg);
-      font-family: var(--font-mono);
-      font-size: 0.86rem;
-      font-weight: 700;
+      font-size: 0.9rem;
+      font-weight: 600;
       cursor: pointer;
-      text-decoration: none;
+      transition: border-color 180ms ease, background-color 180ms ease, transform 120ms ease;
     }
 
-    .btn:hover {
-      border-color: var(--cyan);
-      text-decoration: none;
-    }
+    .btn:hover { border-color: var(--accent); }
+    .btn:active { transform: translateY(1px); }
 
     .btn-primary {
       background: var(--accent);
       border-color: var(--accent);
-      color: #FFF;
+      color: var(--accent-fg);
     }
 
     .btn-primary:hover {
@@ -229,36 +151,99 @@
       border-color: var(--accent-hover);
     }
 
-    .section {
-      margin-bottom: 38px;
-      scroll-margin-top: 78px;
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
     }
 
-    .section-title {
+    section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 70px;
+    }
+
+    section:last-of-type { border-bottom: 0; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      margin-top: 0;
+      line-height: 1.25;
+    }
+
+    .sec-title {
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+      margin-bottom: 10px;
+    }
+
+    .sec-lead {
+      color: var(--muted);
+      max-width: 68ch;
+      margin: 0 0 28px;
+    }
+
+    .hero {
+      padding: 72px 0 68px;
+      background: linear-gradient(180deg, var(--bg-alt) 0%, var(--bg) 100%);
+    }
+
+    .hero-grid { max-width: 800px; }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.4vw, 3.05rem);
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin: 0 0 24px;
+      max-width: 60ch;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .hero-stats strong {
+      display: block;
       font-family: var(--font-mono);
       font-size: 1.15rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
-      margin: 0 0 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
+      color: var(--fg);
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 18px;
-    }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
+    @media (max-width: 900px) {
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 620px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
     }
 
     .card {
@@ -266,354 +251,777 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 20px;
+      box-shadow: var(--shadow);
     }
 
-    .card h3 {
-      margin: 0 0 10px;
-      font-size: 1.02rem;
+    .card h3 { font-size: 1.06rem; margin-bottom: 8px; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-alt);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
     }
 
-    .card p,
-    .card li {
-      color: var(--muted);
-      font-size: 0.93rem;
+    .pill.accent { border-color: var(--accent); color: var(--accent); }
+    .pill.steel { border-color: var(--steel); color: var(--steel); }
+
+    .san-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 20px;
     }
 
-    .card ol,
-    .card ul {
-      margin: 8px 0 0;
-      padding-left: 20px;
+    @media (max-width: 780px) {
+      .san-strip { grid-template-columns: repeat(2, 1fr); }
     }
 
-    .card li {
+    .san-tile {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .san-tile .range {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .san-tile h4 { margin: 4px 0 6px; font-size: 1rem; }
+    .san-tile p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+
+    .map-shell {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 820px) {
+      .map-shell { grid-template-columns: 1fr; }
+    }
+
+    .region-tab {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      cursor: pointer;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .region-tab:hover { border-color: var(--accent); }
+    .region-tab.active {
+      border-color: var(--accent);
+      background: var(--bg-alt);
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    .region-tab .rn { font-weight: 700; font-size: 0.94rem; }
+    .region-tab .rm { font-size: 0.78rem; color: var(--muted); }
+
+    .area-item {
+      padding: 13px 15px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-alt);
+      margin-bottom: 10px;
+    }
+
+    .area-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
       margin-bottom: 6px;
     }
 
-    .alert-box {
-      background: rgba(230, 57, 70, 0.1);
-      border: 1px solid rgba(230, 57, 70, 0.45);
-      border-radius: 8px;
-      padding: 14px 16px;
-      margin-top: 14px;
-      font-size: 0.9rem;
-      color: #FECACA;
+    .area-name { font-weight: 700; font-size: 0.98rem; }
+    .area-layer {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 3px;
     }
 
-    .code-wrap {
-      background: #0D1017;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      margin-top: 12px;
-    }
+    .area-item p { margin: 0; font-size: 0.91rem; color: var(--muted); }
 
-    .code-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .rank-bar {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
       gap: 10px;
-      padding: 8px 14px;
-      background: var(--bg-elev);
-      border-bottom: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--muted);
+      margin-bottom: 24px;
     }
 
-    .btn-sm {
-      min-height: 36px;
-      padding: 6px 12px;
-      font-size: 0.8rem;
-    }
+    @media (max-width: 900px) { .rank-bar { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 520px) { .rank-bar { grid-template-columns: repeat(2, 1fr); } }
 
-    pre {
-      margin: 0;
-      padding: 16px;
-      overflow-x: auto;
-      font-family: var(--font-mono);
-      font-size: 0.84rem;
-      line-height: 1.55;
-      color: #E2E8F0;
-      white-space: pre-wrap;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
+    .rank-box {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      font-size: 0.9rem;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
     }
 
-    th,
-    td {
-      text-align: left;
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
+    .rank-box .num {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--steel);
+      font-weight: 700;
     }
 
-    th {
-      background: var(--bg-elev);
+    .rank-box .rname { font-weight: 700; font-size: 0.95rem; margin: 4px 0; }
+    .rank-box .rdesc { font-size: 0.8rem; color: var(--muted); }
+
+    .faction-list { display: grid; gap: 10px; margin-top: 10px; }
+    .faction-row {
+      padding: 10px 12px;
+      border-radius: 7px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+    }
+
+    .faction-row strong { display: block; margin-bottom: 2px; font-size: 0.94rem; }
+    .faction-row span { font-size: 0.85rem; color: var(--muted); }
+
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) { .builder-grid { grid-template-columns: 1fr; } }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 4px; }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+    }
+
+    .field textarea { min-height: 70px; resize: vertical; }
+
+    .output-pre {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
       font-family: var(--font-mono);
       font-size: 0.82rem;
-      text-transform: uppercase;
-      color: var(--muted);
+      line-height: 1.55;
+      white-space: pre-wrap;
+      min-height: 320px;
+      max-height: 540px;
+      overflow-y: auto;
+      margin: 0 0 12px;
     }
+
+    .cmd-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .cmd-table th, .cmd-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cmd-table th { color: var(--muted); font-size: 0.85rem; }
 
     code {
       font-family: var(--font-mono);
-      background: rgba(56, 189, 248, 0.12);
-      color: #7DD3FC;
-      padding: 2px 6px;
+      background: var(--bg-alt);
+      padding: 2px 7px;
       border-radius: 4px;
-      font-size: 0.86em;
-    }
-
-    .file-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .file-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 6px 12px;
-      border-radius: 6px;
-      background: var(--bg-elev);
       border: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--cyan);
+      font-size: 0.84rem;
     }
 
-    .toast {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 60;
-      background: #10B981;
-      color: #06281E;
-      font-family: var(--font-mono);
+    details.cs-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-top: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    details.cs-box summary {
+      cursor: pointer;
       font-weight: 700;
-      font-size: 0.85rem;
-      padding: 10px 16px;
-      border-radius: 8px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(8px);
-      transition: opacity 180ms ease, transform 180ms ease;
+      font-size: 1rem;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
+    .cs-pre {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      white-space: pre-wrap;
+      max-height: 280px;
+      overflow-y: auto;
+      margin: 12px 0;
     }
 
     footer {
-      border-top: 1px solid var(--border);
-      padding-top: 20px;
+      padding: 32px 20px;
+      text-align: center;
+      font-size: 0.86rem;
       color: var(--muted);
-      font-size: 0.85rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
+      border-top: 1px solid var(--border);
+      background: var(--card);
     }
   </style>
 </head>
 
 <body>
-  <div class="warning-strip">● RED-NET CH.0 // THIẾT QUÂN LUẬT VÀNH ĐAI ĐEN SEONGJIN — CỔNG HƯỚNG DẪN SINH TỒN 18+</div>
-
-  <header class="navbar">
+  <header class="nav">
     <div class="nav-inner">
-      <div class="logo">
-        <span class="dot" aria-hidden="true"></span>
-        <span>SEONGJIN QUARANTINE // RPG</span>
-      </div>
-      <nav class="nav-links" aria-label="Điều hướng chính">
-        <a href="#world">Bối Cảnh</a>
-        <a href="#character">Tạo Nhân Vật</a>
-        <a href="#rules">Luật Sinh Tồn</a>
-        <a href="#commands">Bảng Lệnh</a>
-        <a href="#chuyensinh">Chuyển Sinh</a>
+      <a href="#top" class="brand">
+        <span class="rec-dot" aria-hidden="true"></span>
+        <span>ĐẶC KHU SEONGJIN</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Điều hướng">
+        <a href="#lore">Bối Cảnh</a>
+        <a href="#survival">Xuất Thân &amp; Kỹ Năng</a>
+        <a href="#mechanics">Cơ Chế</a>
+        <a href="#worldmap">7 Quận</a>
+        <a href="#factions">6 Bậc &amp; Thế Lực</a>
+        <a href="#builder">Tạo Hồ Sơ</a>
+        <a href="#guide">Cách Chơi &amp; Lệnh</a>
       </nav>
+
+      <button type="button" class="btn" id="layerToggle" title="Chuyển đổi giao diện giữa Tầng Bề Mặt và Tầng Sóng Đỏ">
+        Tầng: <strong id="layerLabel">Bề Mặt</strong>
+      </button>
     </div>
   </header>
 
-  <main class="container">
+  <main id="top">
+    <!-- HERO -->
     <section class="hero">
-      <div class="badge-row">
-        <span class="badge badge-red">18+ SURVIVAL HORROR · HÀN QUỐC HIỆN ĐẠI</span>
-        <span class="badge">THUẦN PHÀM NHÂN · KHÔNG DỊ NĂNG</span>
-        <span class="badge">QUÁI SƠ CẤP GIẢ GIỌNG &amp; PHÂN THÂN</span>
-      </div>
-      <h1>Đặc Khu Seongjin: Tiệc Đêm Thực Khách</h1>
-      <p>
-        Thành phố cảng hiện đại Hàn Quốc bị khóa cứng sau Bức Tường Vành Đai Đen. Bên ngoài vẫn rực rỡ ánh đèn,
-        còn bên trong là tháng thứ tư của cuộc săn mồi: lũ <strong>Thực Khách</strong> trí tuệ cao biết nhại giọng người
-        thân,
-        dựng Phân Thân Mồi và phát sóng trực tiếp <strong>mukbang thịt người</strong> trên Kênh 0.
-      </p>
-      <div class="cta-row">
-        <a href="#character" class="btn btn-primary">Tạo Nhân Vật</a>
-        <a href="#commands" class="btn">Bảng Lệnh</a>
-        <a href="#chuyensinh" class="btn">Lệnh Chuyển Sinh</a>
-      </div>
-    </section>
-
-    <section class="section" id="world">
-      <h2 class="section-title">
-        <span>2. Bối Cảnh Seongjin (Không Spoil Bí Mật GM)</span>
-        <a href="./WORLD-BACKSTORY.md" style="font-size:0.8rem;">Đọc bản đầy đủ →</a>
-      </h2>
-      <div class="grid-3">
-        <article class="card">
-          <h3>Vành Đai Đen Nửa Tận Thế</h3>
-          <p>Sau Đêm Thực Biến 14/08/2026, quân đội đánh sập mọi cầu vượt và dựng tường thép cao 18m gắn súng máy cảm
-            biến nhiệt quanh Seongjin. Đứng trên sân thượng vẫn thấy đèn neon đô thị bên ngoài, còn bên trong bị cắt
-            điện lưới và sóng di động.</p>
-        </article>
-        <article class="card">
-          <h3>Hai Tầng: Bề Mặt ↔ Sóng Đỏ</h3>
-          <p>Ban ngày là thành phố hoang tàn tranh giành đồ hộp và đạn lẻ (<strong>Tầng Bề Mặt</strong>). Đêm xuống hoặc
-            khi Lý Trí <code>SAN &lt;= 69</code>, sương bào tử dâng lên kéo màn hình LED tự bật <strong>Kênh 0 (Tầng
-              Sóng Đỏ)</strong> — kinh hoàng nhưng giúp bạn thấy dây cơ nối Phân Thân.</p>
-        </article>
-        <article class="card">
-          <h3>7 Quận &amp; 9 Thế Lực</h3>
-          <p>Trải rộng từ <strong>Chung cư Hyundai Khu C, Phố nướng Sinchon-ro, Tháp Chaebol Cheonghwa, Hầm Đỏ
-              Baekho-pa, Tuyến Tàu Ngầm Số 4, Bệnh Viện Chữ Thập Xám, Kho Đông Lạnh, Cảng Noryang</strong> tới
-            <strong>Tháp Truyền Hình MBS</strong>.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="character">
-      <h2 class="section-title">3. Mẫu Tạo Nhân Vật (100% Người Trưởng Thành &gt;= 20 Tuổi)</h2>
-      <p style="color:var(--muted);margin-top:0;">
-        Copy mẫu dưới đây gửi vào tin nhắn đầu tiên. Quản Trò sẽ tự tung <code>1d6 + 6</code> công khai cho 5 chỉ số và lập hồ sơ nhân vật cho bạn. Xem lại hồ sơ rồi nhắn <strong>Bắt đầu</strong> để vào game.</p>
-      <div class="code-wrap">
-        <div class="code-bar">
-          <span>PLAYER-PROFILE-TEMPLATE.txt</span>
-          <button type="button" class="btn btn-sm btn-primary" data-copy-target="profileTemplate">Copy Mẫu Hồ
-            Sơ</button>
+      <div class="wrap hero-grid">
+        <div class="eyebrow">Open-World Survival Horror 18+ · Hàn Quốc Hiện Đại</div>
+        <h1>Đặc Khu Seongjin:<br />Tiệc Đêm Thực Khách</h1>
+        <p>
+          Thành phố cảng hiện đại Hàn Quốc bị khóa cứng sau Bức Tường Vành Đai Đen. Bạn là <strong>người phàm 100% không dị năng</strong>,
+          phải đấu trí từng phút giữa <em>Tầng Bề Mặt</em> và <em>Tầng Sóng Đỏ (Kênh 0)</em> trước lũ <strong>Thực Khách</strong> trí tuệ cao
+          biết giả giọng người thân, tách Phân Thân Mồi và mở tiệc mukbang thịt người.
+        </p>
+        <div class="hero-cta">
+          <a href="#builder" class="btn btn-primary">Tạo Hồ Sơ &amp; Bắt Đầu</a>
+          <a href="#worldmap" class="btn">Khám Phá 7 Quận Seongjin</a>
         </div>
-        <pre id="profileTemplate">[HỒ SƠ NHÂN VẬT — BẮT ĐẦU GAME]
-- Độ khó sinh tồn: Chuẩn (Khuyên dùng) / Dễ / Ác Mộng
-- Họ tên:
-- Giới tính / Tuổi (bắt buộc &gt;= 20 tuổi):
-- Xuất thân: (1. Cựu Quân Nhân - Đặc Nhiệm / 2. Bác Sĩ Pháp Y - Phẫu Thuật / 3. Đầu Bếp Thực Chiến / 4. Cảnh Sát Hình Sự - Thám Tử / 5. Thế Hệ Chaebol hoặc Băng Baekho-pa / 6. Người Sống Sót Độc Lập)
-- Đặc điểm sinh tồn bẩm sinh: (Thính Giác Tuyệt Đối · Dạ Dày Sắt Đá · Máu Lạnh Vô Cảm · Tay Nghề Độ Chế · Khứu Giác Người Sành Ăn · Adrenaline Cận Tử — hoặc ghi "Ngẫu nhiên 1d6")
-- Sở trường thực chiến khởi đầu: (Súng đạn &amp; Cận chiến dao · Cơ khí, Bẫy &amp; Trinh sát · Giải phẫu &amp; Bếp Dị Thể)
-- Ngoại hình &amp; Vết tích nhận diện:
-- Tính cách &amp; Thói quen nói chuyện:
-- Tiểu sử trước &amp; trong Đêm Thực Biến:
-- Mục tiêu sống sót hiện tại:
-- Bí mật / Chấn thương tâm lý riêng (NPC sẽ không tự biết):
-- Quan hệ / Nợ nần ban đầu:
-- Quận xuất phát (để trống hệ thống tự đặt khớp Xuất thân):</pre>
+        <div class="hero-stats">
+          <div><strong>100% Phàm Nhân</strong>Không mana · Không dị năng</div>
+          <div><strong>7 Quận · 25 Điểm</strong>Hai tầng Bề Mặt / Sóng Đỏ</div>
+          <div><strong>Quái Trí Tuệ Cao</strong>Giả giọng · Phân Thân · Mukbang</div>
+          <div><strong>9 Thế Lực</strong>Trật Tự · Chợ Đen · Kênh 0</div>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="rules">
-      <h2 class="section-title">4. Năm Nguyên Tắc Sống Sót Thuần Phàm Nhân</h2>
-      <div class="grid-2">
-        <article class="card">
-          <h3>Bản Thể (<code>hp_core</code>) vs Phân Thân Mồi (<code>clones</code>)</h3>
-          <p>Ngay từ Tier 1, Thực Khách biết nhại giọng người thân và dựng Phân Thân Mồi. Đánh đơn mục tiêu khi chưa
-            khóa Bản Thể sẽ bắn vỡ mồi nhử — không mất máu thật của quái, tăng <code>Noise</code> và bị Bản Thể phản
-            kích. Hãy bắt lỗi <code>micro-tell</code>, ném lửa Molotov, gài dây cước hoặc bật Dị Vật để khóa mục tiêu
-            thật.</p>
-        </article>
-        <article class="card">
-          <h3>4 Thanh Sinh Tồn &amp; 4 Mốc Lý Trí (<code>SAN</code>)</h3>
-          <p>Không có Mana. Mọi đòn thực chiến tiêu hao <code>STA</code> và đạn lẻ trong <code>&lt;bag&gt;</code>.
-            <code>Food</code> hoặc <code>Water &lt; 30%</code> bị phạt <code>-2</code> mọi roll. <code>SAN</code> chia 4
-            mốc: <strong>Tỉnh Táo (70–100)</strong>, <strong>Nhạy Cảm (30–69)</strong>, <strong>Nhiễm Sóng (1–29: Dị Vật
-              +25%)</strong> và <strong>Hoảng Loạn (0)</strong>.
-          </p>
-        </article>
-        <article class="card">
-          <h3>Bếp Giải Phẫu &amp; Dị Vật Hiện Đại</h3>
-          <p>Lóc mô từ xác Thực Khách nấu cùng muối ớt/rượu Soju giúp hồi phục cực mạnh và nhận buff ngắn hạn (lỗi sẽ
-            dính <code>[Nhiễm Vị]</code>). <strong>Dị Vật</strong> (Mic ASMR rỉ máu, Dao lóc thịt của mẹ, Đèn
-            Ring-Light...) khắc chế quái cực mạnh nhưng luôn trừ thẳng <code>HP/SAN/Food</code> và có quy tắc cấm kỵ
-            (<code>taboo</code>).</p>
-        </article>
-        <article class="card">
-          <h3>Thế Giới Tự Vận Động &amp; Tường Lửa NPC</h3>
-          <p>NPC không biết bí mật hồ sơ hay suy nghĩ trong đầu bạn. Cuối lượt không bao giờ hiện nút chọn A/B cứng nhắc
-            — bạn tự do hành động, gài bẫy, thương lượng Vật Tư (<code>VT</code>) hoặc phản bội theo ý mình.</p>
-        </article>
+    <!-- LORE -->
+    <section id="lore">
+      <div class="wrap">
+        <div class="eyebrow">Bối Cảnh Thế Giới</div>
+        <h2 class="sec-title">Tháng Thứ 4 Sau Đêm Thực Biến — Vành Đai Đen 2026</h2>
+        <p class="sec-lead">
+          Tóm tắt bối cảnh công khai dành cho người chơi (không tiết lộ bí mật cốt truyện ẩn), giúp bạn nắm rõ tình thế trước khi nhập vai.
+        </p>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="pill accent">14/08/2026</span>
+            <h3 style="margin-top:10px;">Đêm Thực Biến</h3>
+            <p>
+              Một đợt sương đỏ mang bào tử thần kinh tràn lên từ hệ thống thoát nước ngầm và cảng biển Seongjin.
+              Những kẻ nhiễm đậm không biến thành xác sống vô tri — chúng giữ nguyên trí tuệ sắc bén, tự xưng là
+              <strong>Thực Khách</strong> và coi thịt người tươi là mỹ vị tối thượng.
+            </p>
+          </article>
+          <article class="card">
+            <span class="pill accent">36 Giờ Sau</span>
+            <h3 style="margin-top:10px;">Bức Tường Vành Đai Đen</h3>
+            <p>
+              Quân đội cho nổ sập toàn bộ cầu vượt, đổ bê tông bịt hầm tàu điện và dựng tường thép cao 18 mét gắn
+              tháp súng máy cảm biến nhiệt bắn hạ mọi sinh vật tiến gần vùng đệm 200 mét. Đứng trên sân thượng đêm
+              quang mây vẫn thấy ánh đèn đô thị bình thường bên kia bức tường.
+            </p>
+          </article>
+          <article class="card">
+            <span class="pill accent">Hiện Tại · Tháng Thứ 4</span>
+            <h3 style="margin-top:10px;">Sóng Ngầm Kênh 0 (Red-Net)</h3>
+            <p>
+              Lưới điện quốc gia và Internet ra ngoài đều đứt. Khi đêm xuống hoặc sương đỏ dâng, điện thoại cũ và
+              biển LED hỏng tự bật sáng <strong>Kênh 0</strong> — phát trực tiếp các buổi mukbang thịt người đầy ánh
+              đèn ring-light và tiếng nhại giọng cầu cứu của nạn nhân vừa bị sơ chế.
+            </p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="commands">
-      <h2 class="section-title">5. Bảng Lệnh Nhanh Trong Khung Chat</h2>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr>
-              <th style="width:28%;">Nhóm Lệnh</th>
-              <th>Cú Pháp &amp; Tác Dụng</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Giao diện HTML+CSS thuần</strong></td>
-              <td><code>/hud</code> (Thiết bị sinh tồn) · <code>/map</code> (Bản đồ 7 Quận gạt tầng Bề Mặt ↔ Sóng Đỏ) ·
-                <code>/sheet</code> (Thẻ căn cước &amp; sổ nghi vấn NPC) · <code>/bestiary</code> (Sổ giải phẫu Thực
-                Khách &amp; công thức bếp) · <code>/stream</code> hoặc <code>/notice</code> (Màn hình Kênh 0 Mukbang /
-                Cáo thị) · <code>/shop</code> (Chợ đen / Bếp dã chiến).
-              </td>
-            </tr>
-            <tr>
-              <td><strong>Độ khó &amp; Độ tăm tối</strong></td>
-              <td><code>/mode dễ | chuẩn | ác mộng</code> · <code>/dark nhẹ | vừa | nặng</code> (mặc định
-                <code>vừa</code>).
-              </td>
-            </tr>
-            <tr>
-              <td><strong>18+ Tình dục sinh tồn</strong><br /><span style="color:var(--muted);font-size:0.8rem;">(Mặc định TẮT, nhân vật &gt;= 20 tuổi)</span></td>
-              <td><code>/nsfw</code> (xem trạng thái) · <code>/nsfw on | off | nhẹ | trung | nặng | R21</code>
-                (<code>trung</code>: ngụy trang con người hoàn mỹ; <code>nặng/R21</code>: mở khóa dị biến sinh học &amp;
-                Tiệc Kín Michelin Đỏ).</td>
-            </tr>
-            <tr>
-              <td><strong>Nhịp truyện &amp; OOC</strong></td>
-              <td><code>/tua [thời gian/địa điểm]</code> · <code>/recap</code> (tóm tắt) · <code>/gm [câu hỏi]</code>
-                (hỏi luật OOC) · <code>(OOC: ...)</code>.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+    <!-- ORIGINS, TRAITS & SURVIVAL SKILLS -->
+    <section id="survival">
+      <div class="wrap">
+        <div class="eyebrow">Thuần Phàm Nhân · Không Dị Năng</div>
+        <h2 class="sec-title">6 Nhóm Xuất Thân Hàn Quốc &amp; Kỹ Năng Thực Chiến</h2>
+        <p class="sec-lead">
+          100% nhân vật là người trưởng thành (<strong>từ 20 tuổi trở lên</strong>). Không có phép thuật hay cảnh giới tu tiên —
+          sức mạnh của bạn đến từ nghiệp vụ thực tế, vũ khí hiện đại, bẫy địa hình, <strong>Bếp Giải Phẫu</strong> và <strong>Dị Vật</strong>.
+        </p>
 
-    <section class="section" id="chuyensinh">
-      <h2 class="section-title">
-        <span>6. Lệnh Chuyển Sinh 10 Mục (Nối Phòng Chat Mới)</span>
-      </h2>
-      <p style="color:var(--muted);margin-top:0;">
-        Khi phòng chat cũ đã dài (50–100+ lượt), copy <strong>Phần 1</strong> gửi vào cuối phòng cũ để xuất Hồ Sơ Chuyển
-        Sinh 10 mục văn bản thuần (không XML), kiểm tra lại rồi dùng <strong>Phần 2</strong> dán sang phòng chat mới để
-        nối tiếp ngay khoảnh khắc đang dang dở.
-      </p>
-      <div class="grid-2">
-        <div class="code-wrap">
-          <div class="code-bar">
-            <span>PHẦN 1 — XUẤT HỒ SƠ CHUYỂN SINH</span>
-            <button type="button" class="btn btn-sm btn-primary" id="copyPart1Btn">Copy Phần 1</button>
+        <div class="grid-3" style="margin-bottom:24px;">
+          <article class="card">
+            <span class="pill accent">Cựu Quân Nhân / Đặc Nhiệm</span>
+            <h3 style="margin-top:10px;">Súng Đạn &amp; Kỷ Luật Thép</h3>
+            <p style="font-size:0.86rem;margin-bottom:6px;"><strong>Xuất phát:</strong> Quận 5 (Xưởng Han-il) hoặc Quận 1.</p>
+            <p style="font-size:0.86rem;"><strong>Lợi thế:</strong> <code>+2</code> bắn súng &amp; chiến thuật, sẵn Súng ngắn K5 (12 viên 9mm), Dao găm, Áo vest nhẹ và 40 VT.</p>
+          </article>
+          <article class="card">
+            <span class="pill steel">Bác Sĩ Pháp Y / Phẫu Thuật</span>
+            <h3 style="margin-top:10px;">Dao Mổ &amp; Cứu Thương</h3>
+            <p style="font-size:0.86rem;margin-bottom:6px;"><strong>Xuất phát:</strong> Quận 4 (Bệnh viện Chữ Thập Xám).</p>
+            <p style="font-size:0.86rem;"><strong>Lợi thế:</strong> Uy tín Y tế <code>+35</code>, <code>+2</code> sơ cứu &amp; giải phẫu mô Thực Khách, Bộ dao mổ titan, 2x Túi cứu thương, Thuốc an thần.</p>
+          </article>
+          <article class="card">
+            <span class="pill accent">Đầu Bếp Thực Chiến</span>
+            <h3 style="margin-top:10px;">Bếp Giải Phẫu &amp; Khứu Giác</h3>
+            <p style="font-size:0.86rem;margin-bottom:6px;"><strong>Xuất phát:</strong> Quận 1 (Sinchon-ro) hoặc Quận 6 (Bến Tàu Cá).</p>
+            <p style="font-size:0.86rem;"><strong>Lợi thế:</strong> <code>+2</code> nấu món dị thể &amp; nhận diện mùi dịch vị Thực Khách, Dao phay thép rèn, Bộ gia vị khử độc, Bếp gas mini.</p>
+          </article>
+          <article class="card">
+            <span class="pill steel">Cảnh Sát Hình Sự / Thám Tử</span>
+            <h3 style="margin-top:10px;">Điều Tra &amp; Bắt Bài Giả Giọng</h3>
+            <p style="font-size:0.86rem;margin-bottom:6px;"><strong>Xuất phát:</strong> Quận 1 (Khu C) hoặc Quận 3 (Ga Jungang).</p>
+            <p style="font-size:0.86rem;"><strong>Lợi thế:</strong> <code>+2</code> hỏi cung, bắt lỗi nói dối &amp; phá giả giọng, Súng ổ quay .38 (6 viên), Đèn pin UV, Còng tay thép.</p>
+          </article>
+          <article class="card">
+            <span class="pill">Chaebol / Quản Lý Baekho-pa</span>
+            <h3 style="margin-top:10px;">Vật Tư Dồi Dào &amp; Quyền Lực Ngầm</h3>
+            <p style="font-size:0.86rem;margin-bottom:6px;"><strong>Xuất phát:</strong> Quận 2 (Tháp Cheonghwa hoặc Hầm Đỏ).</p>
+            <p style="font-size:0.86rem;"><strong>Lợi thế:</strong> <code>85 VT</code>, Thẻ Từ VIP hoặc Uy tín Chợ Đen <code>+30</code>, 1 Vệ sĩ/Đàn em đi kèm, Súng điện tự vệ (kèm nợ máu nội bộ).</p>
+          </article>
+          <article class="card">
+            <span class="pill">Người Sống Sót Độc Lập</span>
+            <h3 style="margin-top:10px;">Kỹ Sư · Streamer · Shipper Đêm</h3>
+            <p style="font-size:0.86rem;margin-bottom:6px;"><strong>Xuất phát:</strong> Tự chọn Quận 1–2, mọi phe Trung Lập.</p>
+            <p style="font-size:0.86rem;"><strong>Lợi thế:</strong> <code>+2</code> luồn lách ngõ tắt &amp; dò thiết bị Red-Net, Gậy bóng chày bọc thép, Bộ đàm dò sóng, Đồ hộp &amp; 35 VT.</p>
+          </article>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="pill accent">6 Đặc Điểm Bẩm Sinh (1d6)</span>
+            <h3 style="margin-top:8px;">Phản Xạ &amp; Giác Quan Người Phàm</h3>
+            <p style="font-size:0.88rem;">Thính Giác Tuyệt Đối · Dạ Dày Sắt Đá · Máu Lạnh Vô Cảm · Tay Nghề Độ Chế · Khứu Giác Người Sành Ăn · Adrenaline Cận Tử — mỗi ưu điểm đều đi kèm nhược điểm thực tế.</p>
           </div>
-          <pre
-            id="part1Preview">(OOC: LỆNH CHUYỂN SINH — TỔNG KẾT TO&#192;N BỘ HỒ SƠ CHUYỂN SINH ĐỂ CHUYỂN SANG KHUNG CHAT MỚI)
+          <div class="card">
+            <span class="pill steel">Bếp Giải Phẫu Dị Thể</span>
+            <h3 style="margin-top:8px;">Biến Kẻ Săn Mồi Thành Dinh Dưỡng</h3>
+            <p style="font-size:0.88rem;">Lóc tuyến thanh quản, tủy sống hay tim lõi từ xác Thực Khách rồi nấu chín với muối biển, ớt cay, rượu Soju để hồi mạnh HP/STA và nhận buff giác quan (nấu hỏng dính <code>[Nhiễm Vị]</code>).</p>
+          </div>
+          <div class="card">
+            <span class="pill accent">Dị Vật Hiện Đại &amp; Cấm Kỵ</span>
+            <h3 style="margin-top:8px;">Sức Mạnh Đòi Trả Giá Sinh Học</h3>
+            <p style="font-size:0.88rem;">Mic ASMR Rỉ Máu, Dao Lóc Thịt Của Mẹ, Đèn Ring-Light Đỏ... giúp vạch mặt giả giọng và xóa Phân Thân, nhưng mỗi lần bật đều trừ thẳng <code>HP / SAN / Food</code> và có luật cấm kỵ (<code>taboo</code>).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MECHANICS -->
+    <section id="mechanics">
+      <div class="wrap">
+        <div class="eyebrow">Cơ Chế Sinh Tồn Cốt Lõi</div>
+        <h2 class="sec-title">Đấu Trí Bản Thể – Phân Thân &amp; 4 Mốc Lý Trí</h2>
+        <p class="sec-lead">
+          Mọi đòn đánh, né tránh, bắt bài giả giọng và chế biến đều tung xúc xắc <code>1d20</code> công khai.
+          Không có hào quang nhân vật chính — sai một bước là mất máu, cạn đạn hoặc lộ tiếng động kéo cả đàn tới.
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>1. Bản Thể (<code>hp_core</code>) vs Phân Thân Mồi (<code>clones</code>)</h3>
+            <p>
+              Ngay từ Cấp 1, Thực Khách đã dựng Phân Thân Mồi và nhại giọng cầu cứu. Đánh đơn mục tiêu khi chưa
+              khóa được Bản Thể sẽ chỉ làm vỡ Phân Thân — không mất máu thật của quái, làm tăng <strong>Tiếng Động (Noise)</strong>
+              và bị Bản Thể phản kích. Hãy soi lỗi <code>micro-tell</code>, ném lửa Molotov, gài dây cước mảnh kính hoặc dùng Dị Vật.
+            </p>
+          </div>
+          <div class="card">
+            <h3>2. Tường Lửa Nhận Thức &amp; Thế Giới Tự Vận Động</h3>
+            <p>
+              Quản Trò biết mọi thứ nhưng <strong>NPC thì không</strong>: bí mật hồ sơ, suy nghĩ trong đầu hay chuyện
+              xảy ra nơi NPC vắng mặt tuyệt đối không bị lộ vô lý. NPC có cơn đói, lòng nghi kỵ và lịch trình riêng —
+              không nịnh bợ, không cướp thoại, không ép chọn A/B cuối lượt.
+            </p>
+          </div>
+          <div class="card">
+            <h3>3. Bốn Thanh Sinh Tồn &amp; Tiếng Động Thực Tế</h3>
+            <p>
+              Quản lý đồng thời <code>HP</code>, <strong>Thể Lực (<code>STA</code>)</strong>, <strong>Độ No (<code>Food</code>)</strong>,
+              <strong>Độ Khát (<code>Water</code>)</strong> và <strong>Tiếng Động (<code>Noise</code>)</strong>.
+              Để Đói/Khát dưới <code>30%</code> sẽ bị phạt <code>-2</code> mọi xúc xắc và ngừng hồi STA; bắn súng không giảm thanh đẩy Noise lên mức báo động.
+            </p>
+          </div>
+          <div class="card">
+            <h3>4. 6 Lệnh Giao Diện HTML &amp; Chế Độ 18+ Kép</h3>
+            <p>
+              Gọi <code>/hud</code>, <code>/map</code>, <code>/sheet</code>, <code>/bestiary</code>, <code>/stream</code>,
+              <code>/shop</code> để hiện bảng chiến thuật trực tiếp trong khung chat; điều chỉnh sắc thái kinh dị bằng
+              <code>/dark</code> và bật/tắt nội dung 18+ tùy ý bằng <code>/nsfw</code> (mặc định TẮT).
+            </p>
+          </div>
+        </div>
+
+        <div class="san-strip" aria-label="4 mốc Thanh Lý Trí SAN">
+          <div class="san-tile">
+            <span class="range">70 – 100</span>
+            <h4>Tỉnh Táo</h4>
+            <p>Tay súng &amp; kỹ thuật <code>+2</code>, kháng giả giọng <code>+3</code>; khó thấy dây cơ ẩn trong bóng tối.</p>
+          </div>
+          <div class="san-tile">
+            <span class="range">30 – 69</span>
+            <h4>Nhạy Cảm</h4>
+            <p>Thấy độ trễ âm thanh của Phân Thân Mồi, vệt dịch vị lân quang và bắt sóng Kênh 0; không bị phạt chỉ số.</p>
+          </div>
+          <div class="san-tile">
+            <span class="range">1 – 29</span>
+            <h4>Nhiễm Sóng</h4>
+            <p>Hiệu lực Dị Vật <code>+25%</code>, thấy tử huyệt Bản Thể (<code>+2</code> sát thương); tay run <code>-2</code> bắn xa, tốn thêm 5 STA/lượt.</p>
+          </div>
+          <div class="san-tile">
+            <span class="range">0</span>
+            <h4>Hoảng Loạn</h4>
+            <p>Mất kiểm soát 1 lượt, mất 15% HP tối đa và gây tiếng động lớn — cần Thuốc An Thần, rượu mạnh hoặc bữa ăn nóng.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE MAP -->
+    <section id="worldmap">
+      <div class="wrap">
+        <div class="eyebrow">Bản Đồ Thế Giới Mở</div>
+        <h2 class="sec-title">7 Quận Seongjin · 25 Tiểu Vùng Song Song Bề Mặt – Sóng Đỏ</h2>
+        <p class="sec-lead">
+          Chọn từng Quận bên trái và bấm nút <strong>Tầng: Bề Mặt / Sóng Đỏ</strong> ở góc trên để đối chiếu hai trạng thái
+          hoàn toàn khác biệt của mỗi khu vực trong vùng phong tỏa.
+        </p>
+
+        <div class="map-shell">
+          <div id="regionTabs" role="tablist" aria-label="7 Quận Đặc Khu Seongjin"></div>
+          <div class="card" id="regionContent"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RANKS & FACTIONS -->
+    <section id="factions">
+      <div class="wrap">
+        <div class="eyebrow">Kinh Nghiệm Thực Chiến &amp; Thế Cục</div>
+        <h2 class="sec-title">6 Bậc Sinh Tồn Phàm Nhân &amp; 9 Thế Lực</h2>
+        <p class="sec-lead">
+          Mỗi bậc chia 3 giai đoạn (<em>Sơ · Quen Việc · Lão Luyện</em>), phản ánh phản xạ thần kinh, tay nghề giải phẫu và sức bền thực tế
+          của con người (có thưởng nóng <strong>Phản Xạ Sinh Tử</strong> khi bắt bài thông minh và 3 độ khó <code>/mode dễ · chuẩn · ác mộng</code>).
+        </p>
+
+        <div class="rank-bar">
+          <div class="rank-box">
+            <div class="num">Bậc 1 · 50 EXP</div>
+            <div class="rname">Nạn Nhân Sống Sót</div>
+            <div class="rdesc">Học cách không mở cửa trước tiếng gọi trong đêm</div>
+          </div>
+          <div class="rank-box">
+            <div class="num">Bậc 2 · 120 EXP</div>
+            <div class="rname">Kẻ Nhặt Rác Vành Đai</div>
+            <div class="rdesc">Thuộc lối ngầm, biết gài dây cước dò Phân Thân</div>
+          </div>
+          <div class="rank-box">
+            <div class="num">Bậc 3 · 240 EXP</div>
+            <div class="rname">Thợ Săn Đêm</div>
+            <div class="rdesc">Lóc tuyến dịch Thực Khách, chịu phản phệ Dị Vật</div>
+          </div>
+          <div class="rank-box">
+            <div class="num">Bậc 4 · 420 EXP</div>
+            <div class="rname">Chuyên Gia Giải Phẫu</div>
+            <div class="rdesc">Nhìn vết răng đoán hạch thần kinh Bản Thể</div>
+          </div>
+          <div class="rank-box">
+            <div class="num">Bậc 5 · 750 EXP</div>
+            <div class="rname">Kẻ Phá Tiệc</div>
+            <div class="rdesc">Đỉnh cao thần kinh thép, dám săn Thực Khách Quý Tộc</div>
+          </div>
+          <div class="rank-box">
+            <div class="num">Bậc 6 · 1200 EXP</div>
+            <div class="rname">Huyền Thoại Seongjin</div>
+            <div class="rdesc">Nắm trọn bí mật vùng phong tỏa, đủ sức lật bàn tiệc</div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="pill steel">Trật Tự &amp; Cứu Trợ</span>
+            <div class="faction-list">
+              <div class="faction-row"><strong>Bộ Chỉ Huy Vành Đai Đen (Quận 5)</strong><span>Quân đội thiết quân luật · Nắm đạn quân dụng, đèn UV &amp; lệnh thả tiếp tế.</span></div>
+              <div class="faction-row"><strong>Liên Minh Y Tế Chữ Thập Xám (Quận 4)</strong><span>Bệnh viện dã chiến · Phẫu thuật ngoại thương, trị liệu SAN &amp; mua mẫu mô.</span></div>
+              <div class="faction-row"><strong>Hội Đồng Cư Dân Tự Vệ Jungwon (Quận 1)</strong><span>Chung cư cố thủ bình dân · Chỗ ngủ an toàn, đồ hộp sạch &amp; tin đồn địa phương.</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="pill accent">Trung Lập &amp; Chợ Đen</span>
+            <div class="faction-list">
+              <div class="faction-row"><strong>Ban An Ninh Tập Đoàn Cheonghwa (Quận 2)</strong><span>Lính đánh thuê Chaebol · Tháp sáng điện 24/7, giáp Kevlar &amp; hợp đồng thu hồi mật.</span></div>
+              <div class="faction-row"><strong>Băng Baekho-pa — Hầm Đỏ (Quận 2)</strong><span>Giang hồ Jo-pok chợ đen · Súng độ, thuốc cấm, Dị Vật &amp; club khoái lạc ngầm.</span></div>
+              <div class="faction-row"><strong>Công Đoàn Tuyến Số 4 &amp; Han-il (Quận 3 &amp; 5)</strong><span>Thợ máy tàu điện · Nhồi đạn tái chế, độ ống giảm thanh &amp; đường goòng ngầm.</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="pill">Cực Đoan &amp; Bóng Tối</span>
+            <div class="faction-list">
+              <div class="faction-row"><strong>Giáo Phái Hội Thực Thần (Quận 7)</strong><span>Cuồng tín tôn thờ Thực Khách · Bắt giữ nguyên liệu sống cho các bàn tiệc đêm.</span></div>
+              <div class="faction-row"><strong>Mạng Lưới Sản Xuất Kênh 0 (Quận 7)</strong><span>Đạo diễn ngầm Red-Net · Dàn dựng sóng mukbang, bán tọa độ camera &amp; tống tiền.</span></div>
+              <div class="faction-row"><strong>Đội Thu Thập "Huyết Thực" (Quận 5 &amp; 6)</strong><span>Thợ săn tha hóa · Săn lùng và nuôi Dị Vật cấp cao bằng máu tươi bất chấp thủ đoạn.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE BUILDER -->
+    <section id="builder">
+      <div class="wrap">
+        <div class="eyebrow">Khởi Tạo Nhanh</div>
+        <h2 class="sec-title">Công Cụ Tạo Hồ Sơ Nhân Vật</h2>
+        <p class="sec-lead">
+          Điền thông tin bên trái → sao chép mẫu bên phải gửi làm tin nhắn đầu tiên vào phòng chat.
+          <em>(5 chỉ số sinh tồn sẽ được Quản Trò tung ngẫu nhiên 1d6 + 6 công khai để đảm bảo cân bằng; nhân vật bắt buộc từ 20 tuổi trở lên.)</em>
+        </p>
+
+        <div class="builder-grid">
+          <div class="card">
+            <div class="form-row">
+              <div class="field">
+                <label for="fName">Họ tên nhân vật</label>
+                <input id="fName" type="text" placeholder="vd: Kang Min-ho" />
+              </div>
+              <div class="field">
+                <label for="fAge">Giới tính / Tuổi (bắt buộc &gt;= 20)</label>
+                <input id="fAge" type="text" placeholder="vd: Nam / 29 tuổi" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="fMode">Độ khó sinh tồn (đổi được bằng /mode)</label>
+                <select id="fMode">
+                  <option value="Chuẩn (Cân bằng - Khuyên dùng)">Chuẩn (Cân bằng · +2 chuyên môn · Khuyên dùng)</option>
+                  <option value="Dễ (Sinh Tồn Nhẹ - +50% EXP)">Dễ (Sinh Tồn Nhẹ · Nhẹ thở · +50% EXP)</option>
+                  <option value="Ác Mộng (Địa Ngục Phong Tỏa)">Ác Mộng (Địa Ngục Phong Tỏa · Khắc nghiệt)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fTrait">Đặc điểm sinh tồn bẩm sinh</label>
+                <select id="fTrait">
+                  <option value="Ngẫu nhiên (Quản Trò tung 1d6)">Ngẫu nhiên (Quản Trò tung 1d6)</option>
+                  <option value="Thính Giác Tuyệt Đối">Thính Giác Tuyệt Đối (+3 phá giả giọng · Tiếng nổ -3 SAN)</option>
+                  <option value="Dạ Dày Sắt Đá">Dạ Dày Sắt Đá (Giảm 50% Nhiễm Vị · Nhanh đói hơn 20%)</option>
+                  <option value="Máu Lạnh Vô Cảm">Máu Lạnh Vô Cảm (-40% mất SAN trước máu me · -2 thuyết phục)</option>
+                  <option value="Tay Nghề Độ Chế">Tay Nghề Độ Chế (Giảm 50% vật liệu chế · Bẫy +25% dmg)</option>
+                  <option value="Khứu Giác Người Sành Ăn">Khứu Giác Người Sành Ăn (Ngửi Thực Khách 15m · -2 kháng pheromone)</option>
+                  <option value="Adrenaline Cận Tử">Adrenaline Cận Tử (HP &lt; 30%: +3 Khéo &amp; miễn STA né 2 lượt)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="fOrigin">Xuất thân (6 Nhóm Hàn Quốc)</label>
+                <select id="fOrigin">
+                  <option value="Cảnh Sát Hình Sự / Thám Tử Tư">Cảnh Sát Hình Sự / Thám Tử Tư (Súng .38 · Đèn UV · +2 phá giả giọng)</option>
+                  <option value="Cựu Quân Nhân / Đặc Nhiệm Bị Bỏ Lại">Cựu Quân Nhân / Đặc Nhiệm (Súng K5 9mm · Dao găm · +2 chiến thuật)</option>
+                  <option value="Bác Sĩ Pháp Y / Phẫu Thuật Viên">Bác Sĩ Pháp Y / Phẫu Thuật Viên (Dao mổ titan · +35 Uy tín Y tế)</option>
+                  <option value="Đầu Bếp Thực Chiến / Thợ Lóc Cá">Đầu Bếp Thực Chiến / Thợ Lóc Cá (Dao phay · Bếp gas · +2 Bếp Giải Phẫu)</option>
+                  <option value="Thế Hệ Chaebol Mắc Kẹt / Quản Lý Băng Baekho-pa">Thế Hệ Chaebol / Quản Lý Baekho-pa (85 VT · Vệ sĩ đi kèm · Súng điện)</option>
+                  <option value="Người Sống Sót Độc Lập (Kỹ sư / Streamer / Shipper đêm)">Người Sống Sót Độc Lập (Gậy bọc thép · Bộ đàm dò sóng · +2 luồn lách)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fSpec">Sở trường thực chiến khởi đầu</label>
+                <select id="fSpec">
+                  <option value="Súng đạn &amp; Cận chiến dao">Súng đạn &amp; Cận chiến dao</option>
+                  <option value="Cơ khí, Bẫy &amp; Trinh sát">Cơ khí, Bẫy &amp; Trinh sát</option>
+                  <option value="Giải phẫu &amp; Bếp Dị Thể">Giải phẫu &amp; Bếp Dị Thể</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="fStart">Quận xuất phát mong muốn</label>
+              <input id="fStart" type="text" value="Tự động khớp theo Xuất thân đã chọn" placeholder="vd: Quận 1: Jungwon-gu > Chung cư Hyundai Khu C..." />
+            </div>
+            <div class="field">
+              <label for="fLook">Ngoại hình &amp; Vết tích nhận diện</label>
+              <input id="fLook" type="text" placeholder="vd: Cao 1m78, áo khoác đen sờn vai, sẹo mảnh ngang chân mày..." />
+            </div>
+            <div class="field">
+              <label for="fStyle">Tính cách &amp; Thói quen nói chuyện</label>
+              <input id="fStyle" type="text" placeholder="vd: Đa nghi, hỏi câu ngắn, hay kiểm tra lại chi tiết thời gian..." />
+            </div>
+            <div class="field">
+              <label for="fStory">Tiểu sử trước &amp; trong Đêm Thực Biến</label>
+              <textarea id="fStory" placeholder="Bạn đã làm gì và sống sót qua đêm 14/08/2026 như thế nào..."></textarea>
+            </div>
+            <div class="field">
+              <label for="fGoal">Mục tiêu sống sót hiện tại</label>
+              <input id="fGoal" type="text" placeholder="vd: Tìm tung tích người cộng sự mất tích ở Tuyến Số 4..." />
+            </div>
+            <div class="field">
+              <label for="fSecret">Bí mật / Chấn thương tâm lý riêng (NPC không tự biết)</label>
+              <input id="fSecret" type="text" placeholder="vd: Giữ chiếc thẻ nhớ mật quay lại đêm phong tỏa..." />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="fBonds">Quan hệ / Nợ nần ban đầu</label>
+              <input id="fBonds" type="text" placeholder="vd: Quen mặt Đội trưởng Park Cheol-min ở Khu C..." />
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:10px;">Bản xem trước Hồ Sơ gửi vào khung chat</h3>
+            <pre class="output-pre" id="profilePreview"></pre>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+              <button type="button" class="btn btn-primary" id="copyProfileBtn">Sao chép Hồ Sơ</button>
+              <button type="button" class="btn" id="fillSampleBtn">Điền mẫu Kang Min-ho</button>
+              <span id="copyStatus" style="font-size:0.86rem;color:var(--ok);font-weight:600;" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUIDE, COMMANDS & CHUYỂN SINH -->
+    <section id="guide">
+      <div class="wrap">
+        <div class="eyebrow">Nhập Vai Tự Do</div>
+        <h2 class="sec-title">Cách Chơi, Bảng Lệnh &amp; Lệnh Chuyển Sinh</h2>
+
+        <div class="grid-3" style="margin-bottom:24px;">
+          <div class="card">
+            <span class="pill accent">Bước 1</span>
+            <h3 style="margin-top:10px;">Gửi Hồ Sơ &amp; Bắt Đầu</h3>
+            <p>
+              Copy Hồ Sơ vừa tạo ở trên gửi vào tin nhắn đầu tiên để Quản Trò tung <code>1d6 + 6</code> lập bảng chỉ số.
+              Kiểm tra lại thông tin nhân vật rồi nhắn <strong>Bắt đầu</strong> để mở cảnh đầu tiên đúng Quận xuất phát của bạn.
+            </p>
+          </div>
+          <div class="card">
+            <span class="pill accent">Bước 2</span>
+            <h3 style="margin-top:10px;">Sinh Tồn &amp; Đấu Trí Tự Do</h3>
+            <p>
+              Không có menu chọn A/B cứng nhắc — cứ tự do mô tả hành động, kiểm tra kẽ hở <code>micro-tell</code> để bắt bài
+              giả giọng, gài bẫy, nấu Bếp Giải Phẫu và gọi <code>/hud</code>, <code>/map</code>, <code>/stream</code> bất cứ lúc nào.
+            </p>
+          </div>
+          <div class="card">
+            <span class="pill accent">Bước 3</span>
+            <h3 style="margin-top:10px;">Lệnh Chuyển Sinh Khi Chơi Dài</h3>
+            <p>
+              Khi phiên chat đã dài (50–100+ lượt), bấm copy <strong>Lệnh Chuyển Sinh 10 mục</strong> ngay bên dưới để
+              xuất hồ sơ văn bản thuần bảo toàn từng viên đạn &amp; ranh giới nhận thức NPC, rồi nối sang phòng chat mới liền mạch.
+            </p>
+          </div>
+        </div>
+
+        <div class="card" style="overflow-x:auto;">
+          <h3 style="margin-bottom:10px;">Bảng Lệnh Tiện Ích Trong Game</h3>
+          <table class="cmd-table">
+            <thead>
+              <tr>
+                <th>Lệnh</th>
+                <th>Tác dụng</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>/hud</code> · <code>/map</code> · <code>/sheet</code></td>
+                <td>Xuất giao diện trực tiếp cho Bảng sinh tồn, Bản đồ 7 Quận (gạt Bề Mặt ↔ Sóng Đỏ) hoặc Thẻ căn cước &amp; Sổ nghi vấn NPC.</td>
+              </tr>
+              <tr>
+                <td><code>/bestiary</code> · <code>/stream</code> (<code>/notice</code>) · <code>/shop</code></td>
+                <td>Xuất Sổ tay Giải phẫu Thực Khách &amp; công thức bếp, Màn hình Kênh 0 Mukbang / Cáo thị khẩn, hoặc Quầy trao đổi Chợ đen / Bếp dã chiến.</td>
+              </tr>
+              <tr>
+                <td><code>/mode dễ</code> · <code>/mode chuẩn</code> · <code>/mode ác mộng</code></td>
+                <td>Đổi độ khó sinh tồn bất cứ lúc nào (<strong>Dễ</strong>: +50% EXP · <strong>Chuẩn</strong>: cân bằng, +2 chuyên môn · <strong>Ác Mộng</strong>: khắc nghiệt).</td>
+              </tr>
+              <tr>
+                <td><code>/dark nặng</code> · <code>/dark vừa</code> · <code>/dark nhẹ</code></td>
+                <td>Chỉnh mức độ kinh dị giải phẫu, mukbang máu thịt và mặt tối xã hội phong tỏa (mặc định <code>vừa</code>).</td>
+              </tr>
+              <tr>
+                <td><code>/nsfw</code> · <code>/nsfw on | off | nhẹ | trung | nặng | R21</code></td>
+                <td>Bật/tắt chế độ 18+ Tình dục sinh tồn (mặc định <strong>TẮT</strong>, 100% nhân vật &gt;= 20 tuổi; <code>trung</code>: ngụy trang con người; <code>nặng/R21</code>: mở dị biến sinh học &amp; Tiệc Kín).</td>
+              </tr>
+              <tr>
+                <td><code>/tua [thời gian/địa điểm]</code> · <code>/recap</code> · <code>/gm [câu hỏi]</code></td>
+                <td>Tua nhanh chặng di chuyển/ngủ đêm, tóm tắt tình hình &amp; đạn dược hiện tại, hoặc hỏi luật/bối cảnh ngoài truyện.</td>
+              </tr>
+              <tr>
+                <td><code>(OOC: ...)</code></td>
+                <td>Nhắn riêng cho Quản Trò điều chỉnh nhịp truyện mà không ảnh hưởng tới nhân vật trong cảnh.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="cs-box" id="chuyensinh">
+          <summary>
+            <span>Lệnh Chuyển Sinh 10 Mục (Bấm mở để Copy Phần 1 &amp; Phần 2 khi chuyển phòng chat mới)</span>
+            <span class="pill accent">10 Mục · Không XML</span>
+          </summary>
+          <div class="grid-2" style="margin-top:16px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <strong>Phần 1 — Dán cuối phòng chat cũ</strong>
+                <button type="button" class="btn btn-primary" id="copyCs1Btn">Copy Phần 1</button>
+              </div>
+              <pre class="cs-pre" id="csPart1">(OOC: LỆNH CHUYỂN SINH — TỔNG KẾT TO&#192;N BỘ HỒ SƠ CHUYỂN SINH ĐỂ CHUYỂN SANG KHUNG CHAT MỚI)
 
 H&#227;y DỪNG C&#194;U CHUYỆN NGAY TẠI Đ&#194;Y.
 - KH&#212;NG đẩy cốt truyện th&#234;m, KH&#212;NG viết tiếp cảnh mới hay lời thoại mới.
@@ -722,14 +1130,13 @@ X. GHI CH&#218; VĂN PHONG, MỨC /DARK - /NSFW &amp; THỎA THUẬN OOC
 ====================================================================
 - Mức `/dark` hiện tại v&#224; trạng th&#225;i `/nsfw` hiện tại.
 - Nhịp độ lượt chơi, độ d&#224;i văn bản v&#224; c&#225;c lưu &#253; OOC ri&#234;ng m&#224; người chơi đ&#227; dặn trong ph&#242;ng chat cũ.</pre>
-        </div>
-
-        <div class="code-wrap">
-          <div class="code-bar">
-            <span>PHẦN 2 — KHÔI PHỤC PHÒNG CHAT MỚI</span>
-            <button type="button" class="btn btn-sm btn-primary" data-copy-target="part2Full">Copy Phần 2</button>
-          </div>
-          <pre id="part2Full">(OOC: KH&#212;I PHỤC CHIẾN DỊCH TỪ HỒ SƠ CHUYỂN SINH 10 MỤC — NỐI TIẾP NGAY TẠI KHUNG H&#204;NH Đ&#211;NG BĂNG)
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <strong>Phần 2 — Dán đầu phòng chat mới</strong>
+                <button type="button" class="btn btn-primary" id="copyCs2Btn">Copy Phần 2</button>
+              </div>
+              <pre class="cs-pre" id="csPart2">(OOC: KH&#212;I PHỤC CHIẾN DỊCH TỪ HỒ SƠ CHUYỂN SINH 10 MỤC — NỐI TIẾP NGAY TẠI KHUNG H&#204;NH Đ&#211;NG BĂNG)
 
 Dưới đ&#226;y l&#224; to&#224;n bộ HỒ SƠ CHUYỂN SINH 10 MỤC được tr&#237;ch xuất nguy&#234;n vẹn từ phi&#234;n chơi trước của t&#244;i.
 H&#227;y đọc to&#224;n bộ hồ sơ n&#224;y l&#224;m CH&#194;N L&#221; TUYỆT ĐỐI (Canon):
@@ -740,56 +1147,252 @@ H&#227;y đọc to&#224;n bộ hồ sơ n&#224;y l&#224;m CH&#194;N L&#221; TUY�
 ==================== BẮT ĐẦU HỒ SƠ CHUYỂN SINH ====================
 [D&#193;N TO&#192;N BỘ BẢN HỒ SƠ 10 MỤC Đ&#195; KIỂM TRA CỦA BẠN V&#192;O Đ&#194;Y]
 ==================== KẾT TH&#218;C HỒ SƠ CHUYỂN SINH ====================</pre>
-        </div>
+            </div>
+          </div>
+          <div id="csStatus" style="font-size:0.86rem;color:var(--ok);font-weight:600;" aria-live="polite"></div>
+        </details>
       </div>
     </section>
-
-    <footer>
-      <span>Đặc Khu Seongjin: Tiệc Đêm Thực Khách · Open-World Survival Horror Text-RPG</span>
-      <span><a href="./PLAYER-GUIDE.md">Hướng dẫn người chơi</a> · <a href="./WORLD-BACKSTORY.md">Bối cảnh</a></span>
-    </footer>
   </main>
 
-  <div class="toast" id="toast" role="status" aria-live="polite">Đã copy vào clipboard!</div>
+  <footer>
+    Đặc Khu Seongjin: Tiệc Đêm Thực Khách · Open-World Survival Horror Text-RPG 18+
+  </footer>
 
   <script>
-    const toastEl = document.getElementById("toast");
-    let toastTimer = null;
+    (function () {
+      const REGIONS = [
+        {
+          id: "jungwon", name: "Quận 1: Jungwon-gu — Khu Dân Cư & Phố Đêm Cũ", tier: "Cấp 1–2", role: "Khởi đầu",
+          links: "Cheongdam-dong · Tuyến Số 4 · Khu Y Tế · Khu Công Nghiệp",
+          vibe: "Khu chung cư bình dân san sát xen lẫn phố nướng BBQ và cửa hàng tiện lợi. Ban ngày lặng ngắt mùi dầu máy phát, đêm xuống dễ vọng tiếng gõ cửa gọi tên người thân.",
+          people: "Đông cư dân bình thường cố thủ nhất, Hội Đồng Tự Vệ Jungwon và các Thực Khách sơ cấp chuyên giả dạng shipper/hàng xóm.",
+          rule: "Vùng đệm dễ thở nhất để tìm đồ hộp, nước lọc và chỗ ngủ an toàn trước 22h — nhưng tuyệt đối không mở cửa khi chưa soi kẽ hở micro-tell.",
+          areas: [
+            { name: "Chung cư Hyundai Khu C", cap: "1", surface: "Tòa chung cư 15 tầng rào kín cổng sắt bằng xe hơi lật ngang, máy phát dầu chạy cầm chừng từ 18h đến 22h và chợ đổi đồ hộp cầu thang bộ.", rednet: "Đèn hành lang nhấp nháy đỏ, từ ống thông gió nhà tắm vọng ra tiếng hàng xóm đã chết từ tháng trước gọi mở cửa." },
+            { name: "Phố Nướng BBQ Sinchon-ro", cap: "1–2", surface: "Dãy quán nướng thịt Hàn Quốc bàn ghế xô lệch, vỉ than lạnh ngắt và tủ mát còn sót rượu Soju cùng gia vị đóng gói.", rednet: "Đèn neon bảng hiệu tự sáng rực, khói thịt nướng thơm lừng bốc lên từ những căn bếp khóa trái của Thực Khách sơ cấp." },
+            { name: "Ngã Tư Cửa Hàng Tiện Lợi GS25", cap: "1", surface: "Giao lộ ngập tờ rơi quân đội, kệ hàng bị vét gần cạn nhưng kho sau vẫn còn nước đóng chai và pin dự phòng.", rednet: "Màn hình máy tính tiền tự bật Kênh 0; những bóng người mặc đồng phục nhân viên đứng quay lưng nhai đồ sống." },
+            { name: "Khu Trại Tị Nạn Trường Cũ Seongjin", cap: "2", surface: "Khuôn viên trường trung học đã sơ tán sạch học sinh trước lệnh phong tỏa, từng là trại tập trung người lớn trước khi vỡ trận.", rednet: "Loa phát thanh sân trường lặp đi lặp lại bản tin phát cơm cứu trợ giả để lùa người sống vào nhà thi đấu khóa kín." }
+          ]
+        },
+        {
+          id: "cheongdam", name: "Quận 2: Cheongdam-dong — Tháp Chaebol & Hầm Đỏ", tier: "Cấp 2–4", role: "Quyền lực & Chợ đen",
+          links: "Jungwon-gu · Tuyến Số 4 · Đảo Truyền Hình",
+          vibe: "Đại lộ hàng hiệu kính vỡ và cao ốc 60 tầng sáng điện 24/7 của giới tài phiệt, đối lập hoàn toàn với tầng hầm đỗ xe chợ đen nồng mùi thuốc lá và máu.",
+          people: "Ban An Ninh Tập Đoàn Cheonghwa trên mặt đất, giang hồ Baekho-pa dưới Hầm Đỏ và nhóm Thực Khách Quý Tộc ẩn trong các khách sạn VIP.",
+          rule: "Mọi thứ ở đây đều mua được bằng Vật Tư (VT) — từ súng độ, giáp Kevlar tới Dị Vật — nhưng quỵt nợ hoặc vào tầng VIP không Thẻ Từ sẽ bị bắn bỏ.",
+          areas: [
+            { name: "Tháp Đôi Cheonghwa Tower", cap: "2–3", surface: "Tòa tháp 60 tầng sáng điện 24/7 nhờ trạm năng lượng riêng, lính đánh thuê tuần tra sảnh đá cẩm thạch không một vết máu.", rednet: "Camera an ninh đổi góc quay theo nhịp thở; tầng áp mái rò rỉ mùi rượu vang đỏ pha huyết tương ấm." },
+            { name: "Đại Lộ Hàng Hiệu Apgu-ro", cap: "2", surface: "Đại lộ thời trang vỡ kính trưng bày, nơi thợ săn tự do và tay buôn lậu hẹn trao đổi đạn dược giữa xác siêu xe.", rednet: "Đám ma-nơ-canh trong tủ kính đồng loạt quay mặt ra đường; Phân Thân Mồi ăn vận sành điệu đi lại nhử mồi." },
+            { name: "Chợ Đêm Hầm Đỗ Xe B3 (Hầm Đỏ)", cap: "3", surface: "Tầng hầm đỗ xe khổng lồ thắp đèn dây công trường, bày bán súng độ, thuốc kháng sinh, Dị Vật và dịch vụ ngầm của băng Baekho-pa.", rednet: "Tiếng nhạc điện tử trầm đục che lấp tiếng rên ở các container khóa kín; kẻ mua người bán đeo mặt nạ không rõ ai còn là người." },
+            { name: "Khách Sạn Penthouse (Nhà Hàng Michelin Đỏ)", cap: "4", surface: "Khách sạn 5 sao khóa thang máy từ tầng 40, bên ngoài tưởng như bỏ hoang không bóng người.", rednet: "Phòng đại tiệc thắp nến bạc lộng lẫy, nơi Thực Khách Quý Tộc và đám tài phiệt biến chất cùng ngồi thưởng thức bàn tiệc sống." }
+          ]
+        },
+        {
+          id: "tuyen_4", name: "Quận 3: Tuyến Tàu Ngầm Số 4 — Mê Cung Lòng Đất", tier: "Cấp 2–4", role: "Đường tắt & Dội âm",
+          links: "Jungwon-gu · Cheongdam-dong · Khu Y Tế · Khu Công Nghiệp · Cảng Noryang",
+          vibe: "Đường ray tối đặc ngập nước tới mắt cá và khu thương mại ngầm mốc ẩm xuyên lòng thành phố; mọi tiếng động đều vọng lại gấp ba lần mặt đất.",
+          people: "Công Đoàn Kỹ Thuật giữ Ga Jungang, thợ săn đi đường tắt và các Thực Khách chuyên dùng hệ thống loa nhà ga nhại giọng.",
+          rule: "Lối di chuyển nhanh nhất tránh Sương Đỏ trên phố, nhưng chỉ cần nổ súng không giảm thanh sẽ kích hoạt tiếng vang báo động cả tuyến hầm.",
+          areas: [
+            { name: "Ga Trung Chuyển Jungang", cap: "2", surface: "Sân ga tầng B2 được chắn bằng toa tàu thép, thợ cơ khí vận hành xe goòng tay và bếp than sưởi ấm.", rednet: "Bảng điện tử giờ tàu chạy nhảy chữ đỏ báo chuyến tàu lúc 00:00 chở đầy hành khách không có khuôn mặt." },
+            { name: "Đường Hầm Chết Giữa Ga 404–405", cap: "3", surface: "Đoạn hầm ngập nước với đoàn tàu trật bánh chắn ngang, tối đặc và dội âm cực mạnh.", rednet: "Tiếng bước chân của chính mình vọng lại chậm hơn nửa nhịp rồi biến thành giọng người quen gọi từ toa cuối." },
+            { name: "Trung Tâm Thương Mại Ngầm Seongjin", cap: "3", surface: "Hàng trăm sạp quần áo và khu food-court mốc ẩm dưới lòng đất, giàu vải vóc, dao kéo và bình gas mini.", rednet: "Đèn quầy ẩm thực bật sáng trưng, các Thực Khách bày đĩa thức ăn nóng hổi trên bàn nhựa chờ người đói bụng bước vào." },
+            { name: "Hầm Phòng Không Quân Sự Cũ", cap: "4", surface: "Boong-ke bê tông thời Chiến tranh Lạnh nối thông xuống đáy tuyến số 4, cửa thép dày khóa mã cơ học chứa quân nhu cũ.", rednet: "Vách bê tông phủ đầy mạng sợi cơ đỏ thẫm đập thình thịch như một dạ dày khổng lồ đang tiêu hóa kim loại." }
+          ]
+        },
+        {
+          id: "khu_y_te", name: "Quận 4: Khu Y Tế & Đại Học — Giải Phẫu & Huyết Thanh", tier: "Cấp 3–5", role: "Cứu thương & Dược phẩm",
+          links: "Jungwon-gu · Tuyến Số 4",
+          vibe: "Cụm bệnh viện tuyến cuối bên sườn đồi Bắc nồng mùi thuốc sát trùng pha mùi thịt hầm, hành lang trắng toát lập lòe đèn cực tím.",
+          people: "Liên Minh Y Tế Chữ Thập Xám bám trụ khoa cấp cứu; tầng trên và viện sinh học là lãnh địa của Thực Khách khoác áo blouse trắng.",
+          rule: "Nơi duy nhất khâu vết thương chí mạng, trị liệu SAN và bán huyết thanh khử Nhiễm Vị — hãy mang theo mẫu mô Thực Khách để đổi thuốc.",
+          areas: [
+            { name: "Bệnh Viện Dã Chiến Chữ Thập Xám", cap: "3", surface: "Tòa Khoa Cấp Cứu cách ly bằng rèm nhựa khử khuẩn và đèn UV, nơi bác sĩ khâu vết thương và thu mua mẫu giải phẫu.", rednet: "Màn hình điện tâm đồ ở phòng trống tự vẽ sóng phẳng rồi nhấp nháy dòng chữ mời bác sĩ xuống nhà xác dùng bữa." },
+            { name: "Khu Nội Trú Cũ Khoa Giải Phẫu", cap: "3–4", surface: "Tòa tháp 12 tầng bị bỏ ngỏ sau đêm vỡ trận, kho dược tầng 5 vẫn còn morphin, thuốc an thần và dao mổ chuẩn.", rednet: "Thực Khách khoác áo blouse trắng đẩy xe tiêm đi dọc hành lang, vừa gõ kẹp phẫu thuật vừa đọc đúng bệnh án của con mồi." },
+            { name: "Viện Nghiên Cứu Sinh Học Cheonghwa", cap: "4–5", surface: "Khu phòng lab sinh học cấp 4 khóa sinh trắc học, sân trước ngổn ngang xác xe bọc thép thu hồi tài liệu thất bại.", rednet: "Các lồng kính nuôi cấy vỡ toạc từ bên trong, phát ra màn sương bào tử đậm đặc làm lộ ký ức chấn thương sâu nhất." }
+          ]
+        },
+        {
+          id: "khu_cong_nghiep", name: "Quận 5: Khu Công Nghiệp Guro — Cơ Khí & Vành Đai", tier: "Cấp 3–5", role: "Độ vũ khí & Tường thép",
+          links: "Jungwon-gu · Tuyến Số 4 · Cảng Noryang",
+          vibe: "Nhà máy thép, xưởng tiện rền tiếng máy dầu, kho đông lạnh âm 20 độ C và dải bê tông trắng toát sát chân Bức Tường Vành Đai Đen.",
+          people: "Thợ cơ khí Xưởng Han-il, nhóm lính gác Vành Đai Đen, lính đào ngũ buôn đạn lậu và toán Huyết Thực săn Dị Vật.",
+          rule: "Địa điểm vàng để độ ống giảm thanh, mua nỏ bắn lao thép và chế bom cháy Molotov — tuyệt đối không bước quá vạch vùng đệm 200m của tường thép.",
+          areas: [
+            { name: "Xưởng Cơ Khí Tự Trị Han-il", cap: "3", surface: "Nhà xưởng mái tôn rền tiếng máy tiện chạy dầu diesel, nơi thợ nguội nhồi lại vỏ đạn, gia cố giáp và hàn nỏ thép.", rednet: "Tia lửa hàn đổi sang màu xanh lục lạnh; những chiếc bóng trên tường xưởng tự cử động tách rời khỏi thợ máy." },
+            { name: "Kho Đông Lạnh Thực Phẩm Seongjin", cap: "4", surface: "Tổ hợp kho lạnh âm 20 độ C từng trữ thịt bò nhập khẩu cho cả thành phố, hơi lạnh phả ra tận mặt đường nhựa.", rednet: "Hàng trăm móc treo thịt đồng loạt đung đưa theo tiếng nhạc giao hưởng phát ra từ phòng điều nhiệt của Thực Khách Trữ Đông." },
+            { name: "Nhà Máy Hóa Chất & Lò Đốt Rác", cap: "4", surface: "Khu bồn chứa axit công nghiệp, vôi sống và nhiên liệu lỏng — nguồn nguyên liệu chế chất cháy khắc chế Phân Thân Mồi.", rednet: "Khói lò đốt cuộn thành hình mặt người trên bầu trời xám, mưa tro bụi mang mùi mỡ cháy khét lẹt." },
+            { name: "Trạm Gác Vành Đai Quân Sự Số 7", cap: "4–5", surface: "Vùng đệm bê tông dưới chân tường thép 18m; đèn pha quét liên tục và nhóm lính đào ngũ lén tuồn đạn quân dụng qua cống.", rednet: "Loa phóng thanh trên tường thép bị nhiễu sóng, trộn lệnh bắn bỏ với tiếng cười nhạo của Thực Khách giả giọng chỉ huy." }
+          ]
+        },
+        {
+          id: "noryang_hang", name: "Quận 6: Cảng Noryang-hang — Chợ Thủy Sản & Biển Sương", tier: "Cấp 4–6", role: "Hải cảng & Tàu mắc cạn",
+          links: "Tuyến Số 4 · Khu Công Nghiệp · Đảo Truyền Hình",
+          vibe: "Hải cảng nước sâu ngập sương muối mặn chát quanh năm, nhà lồng chợ cá lạnh buốt hàng nghìn bể kính và xác tàu container nghiêng ngoài đê.",
+          people: "Ngư dân và hải quân mắc kẹt trên pháo đài tàu cá, toán Huyết Thực và biến thể Thực Khách Hải Sản cực kỳ tàn bạo.",
+          rule: "Nguồn muối biển đậm đặc và cá khô dồi dào (khắc chế pheromone cực tốt), nhưng mặt nước cảng đêm sương ẩn chứa bẫy radio cứu hộ giả.",
+          areas: [
+            { name: "Bến Tàu Đánh Cá Cố Thủ", cap: "4", surface: "Cụm tàu cá vỏ thép neo sát nhau thành pháo đài nổi trên mặt nước, giàu muối hạt, cá khô, dây cáp và súng bắn lao.", rednet: "Mặt nước cảng đặc quánh màu rượu vang; dưới mạn thuyền vang lên tiếng gõ boong đều đặn xin lên tàu sưởi ấm." },
+            { name: "Chợ Thủy Sản Noryang-jin Phế Tích", cap: "4–5", surface: "Nhà lồng chợ cá rộng mênh mông với hàng nghìn bể kính sục khí và bàn thớt inox lạnh buốt.", rednet: "Thực Khách Hải Sản giữ con mồi còn sống trong bể kính nước muối pha dịch tê liệt để thớ thịt giữ độ giòn tươi trước khi lóc." },
+            { name: "Tàu Chở Hàng Mắc Cạn MV-Poseidon", cap: "5", surface: "Tàu container trọng tải lớn nằm nghiêng ngoài đê chắn sóng, lời đồn chứa xuồng cao tốc vượt phong tỏa.", rednet: "Toàn bộ thân tàu sắt rỉ biến thành bàn tiệc hải trình đẫm máu của Boss Thực Khách Thủy Triều và bầy phân thân sương muối." }
+          ]
+        },
+        {
+          id: "dao_truyen_hinh", name: "Quận 7: Đảo Truyền Hình & Hố Sụt Tâm Dịch", tier: "Cấp 5–6", role: "Tổng đàn Kênh 0 & Vùng cuối",
+          links: "Cheongdam-dong · Cảng Noryang",
+          vibe: "Hòn đảo giữa nhánh sông nối bằng cầu treo gãy nhịp, rực ánh đỏ từ mười hai màn hình LED khổng lồ và miệng hố sụt sâu dưới lòng sông cạn.",
+          people: "Tổng hành dinh Giáo Phái Hội Thực Thần, Mạng Lưới Sản Xuất Kênh 0 và kẻ điều phối toàn bộ sóng mukbang Seongjin.",
+          rule: "Vùng cấm địa cấp cuối: SAN tụt liên tục dưới ánh màn hình Kênh 0 — bắt buộc chuẩn bị Mặt Nạ M50, vũ khí hạng nặng và món ăn Bếp Giải Phẫu.",
+          areas: [
+            { name: "Quảng Trường Màn Hình LED Truyền Thông", cap: "5", surface: "Quảng trường bao quanh bởi 12 tòa cao ốc gắn màn hình LED nứt vỡ, ngổn ngang xe truyền hình lưu động.", rednet: "Cả 12 màn hình đồng loạt chiếu trực tiếp góc quay từ trên cao xuống vị trí người chơi kèm hàng vạn bình luận đòi ăn thịt." },
+            { name: "Tòa Tháp Đài Truyền Hình MBS", cap: "5–6", surface: "Tháp phát sóng cao nhất thành phố quấn đầy dây cáp sinh học đỏ sẫm bơm tín hiệu cho mạng Red-Net toàn đặc khu.", rednet: "Đại bản doanh Hội Thực Thần và trường quay Mukbang trung tâm, nơi mỗi tầng là một phòng thu giải phẫu sống." },
+            { name: "Hố Sụt Tâm Dịch Dưới Đáy Sông", cap: "6", surface: "Vực sụt khổng lồ làm cạn một nhánh lòng sông lộ ra cấu trúc hầm ngầm vỡ nát hòa lẫn vách đá cổ.", rednet: "Nhà hàng cuối cùng dưới đáy vực đỏ rực bào tử — nơi Chủ Tiệc Kênh 0 bày sẵn chiếc ghế trống đợi kẻ sống sót mạnh nhất." }
+          ]
+        }
+      ];
 
-    function showToast(msg, isError = false) {
-      toastEl.textContent = msg;
-      toastEl.style.background = isError ? "#E63946" : "#10B981";
-      toastEl.style.color = isError ? "#FFFFFF" : "#06281E";
-      toastEl.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
-    }
+      let activeRegionId = "jungwon";
 
-    async function copyText(text, successMsg) {
-      try {
-        await navigator.clipboard.writeText(text);
-        showToast(successMsg);
-      } catch {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        showToast(successMsg);
+      function getLayer() {
+        return document.documentElement.getAttribute("data-layer") || "surface";
       }
-    }
 
-    document.querySelectorAll("[data-copy-target]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const el = document.getElementById(btn.getAttribute("data-copy-target"));
-        if (el) copyText(el.textContent, "Đã copy mẫu vào clipboard!");
+      function renderMap() {
+        const layer = getLayer();
+        const tabs = document.getElementById("regionTabs");
+        const content = document.getElementById("regionContent");
+        tabs.innerHTML = "";
+
+        REGIONS.forEach(function (r) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "region-tab" + (r.id === activeRegionId ? " active" : "");
+          btn.setAttribute("role", "tab");
+          btn.setAttribute("aria-selected", String(r.id === activeRegionId));
+          btn.innerHTML =
+            '<div><div class="rn">' + r.name + '</div><div class="rm">' + r.role + ' · ' + r.areas.length + ' khu vực</div></div>' +
+            '<span class="pill">' + r.tier + '</span>';
+          btn.addEventListener("click", function () {
+            activeRegionId = r.id;
+            renderMap();
+          });
+          tabs.appendChild(btn);
+        });
+
+        const cur = REGIONS.find(function (r) { return r.id === activeRegionId; }) || REGIONS[0];
+        content.innerHTML =
+          '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:8px;">' +
+          '<h3 style="margin:0;font-size:1.16rem;">' + cur.name + '</h3>' +
+          '<span class="pill accent">' + cur.tier + '</span></div>' +
+          '<p style="margin:0 0 10px;font-size:0.88rem;color:var(--muted);">Kết nối trực tiếp: <strong>' + cur.links + '</strong></p>' +
+          '<div style="background:var(--bg-alt);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:0.89rem;display:grid;gap:6px;">' +
+          '<div><strong>Khung cảnh &amp; Khí hậu:</strong> ' + cur.vibe + '</div>' +
+          '<div><strong>Thế lực &amp; Dân cư:</strong> ' + cur.people + '</div>' +
+          '<div><strong>Luật ngầm &amp; Lưu ý:</strong> ' + cur.rule + '</div>' +
+          '</div>';
+
+        cur.areas.forEach(function (a) {
+          const box = document.createElement("div");
+          box.className = "area-item";
+          box.innerHTML =
+            '<div class="area-head"><span class="area-name">' + a.name + '</span><span class="pill">Cấp ' + a.cap + '</span></div>' +
+            '<span class="area-layer">' + (layer === "rednet" ? "● Tầng Sóng Đỏ (Kênh 0 &amp; Sương Bào Tử)" : "Tầng Bề Mặt (Khu Sinh Tồn)") + '</span>' +
+            '<p>' + (layer === "rednet" ? a.rednet : a.surface) + '</p>';
+          content.appendChild(box);
+        });
+      }
+
+      document.getElementById("layerToggle").addEventListener("click", function () {
+        const next = getLayer() === "rednet" ? "surface" : "rednet";
+        document.documentElement.setAttribute("data-layer", next);
+        document.getElementById("layerLabel").textContent = next === "rednet" ? "● Sóng Đỏ" : "Bề Mặt";
+        renderMap();
       });
-    });
 
-    document.getElementById("copyPart1Btn").addEventListener("click", () => {
-      copyText(document.getElementById("part1Preview").textContent, "Đã copy Phần 1 (Lệnh Chuyển Sinh 10 Mục)!");
-    });
+      const fieldIds = ["fName", "fAge", "fMode", "fTrait", "fOrigin", "fSpec", "fStart", "fLook", "fStyle", "fStory", "fGoal", "fSecret", "fBonds"];
+
+      function updateProfilePreview() {
+        const val = function (id, fb) {
+          const v = document.getElementById(id).value.trim();
+          return v || fb;
+        };
+        const text = [
+          "[HỒ SƠ NHÂN VẬT — BẮT ĐẦU GAME]",
+          "- Độ khó sinh tồn: " + val("fMode", "Chuẩn (Cân bằng - Khuyên dùng)"),
+          "- Họ tên: " + val("fName", "(Điền họ tên nhân vật)"),
+          "- Giới tính / Tuổi (bắt buộc >= 20 tuổi): " + val("fAge", "(Nam/Nữ / >= 20 tuổi)"),
+          "- Xuất thân: " + val("fOrigin", "Cảnh Sát Hình Sự / Thám Tử Tư"),
+          "- Đặc điểm sinh tồn bẩm sinh: " + val("fTrait", "Ngẫu nhiên (Quản Trò tung 1d6)"),
+          "- Sở trường thực chiến khởi đầu: " + val("fSpec", "Súng đạn & Cận chiến dao"),
+          "- Ngoại hình & Vết tích nhận diện: " + val("fLook", "(Mô tả ngoại hình)"),
+          "- Tính cách & Thói quen nói chuyện: " + val("fStyle", "(Tính cách & khẩu khí)"),
+          "- Tiểu sử trước & trong Đêm Thực Biến: " + val("fStory", "(Tóm tắt quá khứ)"),
+          "- Mục tiêu sống sót hiện tại: " + val("fGoal", "(Mục tiêu hiện tại)"),
+          "- Bí mật / Chấn thương tâm lý riêng (NPC không tự biết): " + val("fSecret", "(Bí mật riêng)"),
+          "- Quan hệ / Nợ nần ban đầu: " + val("fBonds", "(Chưa có)"),
+          "- Quận xuất phát: " + val("fStart", "Tự động khớp theo Xuất thân đã chọn")
+        ].join("\n");
+        document.getElementById("profilePreview").textContent = text;
+      }
+
+      fieldIds.forEach(function (id) {
+        document.getElementById(id).addEventListener("input", updateProfilePreview);
+        document.getElementById(id).addEventListener("change", updateProfilePreview);
+      });
+
+      document.getElementById("fillSampleBtn").addEventListener("click", function () {
+        document.getElementById("fName").value = "Kang Min-ho";
+        document.getElementById("fAge").value = "Nam / 29 tuổi";
+        document.getElementById("fMode").value = "Chuẩn (Cân bằng - Khuyên dùng)";
+        document.getElementById("fTrait").value = "Thính Giác Tuyệt Đối";
+        document.getElementById("fOrigin").value = "Cảnh Sát Hình Sự / Thám Tử Tư";
+        document.getElementById("fSpec").value = "Súng đạn & Cận chiến dao";
+        document.getElementById("fStart").value = "Quận 1: Jungwon-gu > Chung cư Hyundai Khu C";
+        document.getElementById("fLook").value = "Cao 1m78, áo khoác đen sờn vai, vết sẹo mảnh ngang chân mày phải, luôn đeo tai nghe bộ đàm một bên.";
+        document.getElementById("fStyle").value = "Đa nghi, điềm tĩnh, thực tế; hay hỏi ngắn và gặng lại chi tiết thời gian, âm thanh để thử người đối diện.";
+        document.getElementById("fStory").value = "Cựu cảnh sát hình sự Đội Trọng Án Seongjin bị kẹt lại trong đêm phong tỏa 14/08/2026 khi đang điều tra chuỗi án mất tích kỳ lạ tại phố nướng BBQ Sinchon-ro.";
+        document.getElementById("fGoal").value = "Tìm tung tích người cộng sự mất tích tại Tuyến Tàu Ngầm Số 4 và sống sót qua mùa đông phong tỏa.";
+        document.getElementById("fSecret").value = "Đang giấu một chiếc thẻ nhớ ghi lại cảnh xe bọc thép khóa cổng bỏ mặc dân thường trong Đêm Thực Biến; dễ ám ảnh khi nghe tiếng tin nhắn thoại cầu cứu bị nhại lại.";
+        document.getElementById("fBonds").value = "Quen mặt Đội trưởng Park Cheol-min ở Chung cư Hyundai Khu C.";
+        updateProfilePreview();
+      });
+
+      function copyWithStatus(text, statusEl, okMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            statusEl.textContent = okMsg;
+            setTimeout(function () { statusEl.textContent = ""; }, 2600);
+          }).catch(function () {
+            statusEl.textContent = "Hãy bôi đen khung bên trên để copy.";
+          });
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          statusEl.textContent = okMsg;
+          setTimeout(function () { statusEl.textContent = ""; }, 2600);
+        }
+      }
+
+      document.getElementById("copyProfileBtn").addEventListener("click", function () {
+        copyWithStatus(document.getElementById("profilePreview").textContent, document.getElementById("copyStatus"), "Đã sao chép Hồ Sơ vào clipboard!");
+      });
+
+      document.getElementById("copyCs1Btn").addEventListener("click", function () {
+        copyWithStatus(document.getElementById("csPart1").textContent, document.getElementById("csStatus"), "Đã sao chép Phần 1 (Lệnh Chuyển Sinh 10 Mục)!");
+      });
+
+      document.getElementById("copyCs2Btn").addEventListener("click", function () {
+        copyWithStatus(document.getElementById("csPart2").textContent, document.getElementById("csStatus"), "Đã sao chép Phần 2 (Khôi Phục Phòng Chat Mới)!");
+      });
+
+      renderMap();
+      updateProfilePreview();
+    })();
   </script>
 </body>
 
