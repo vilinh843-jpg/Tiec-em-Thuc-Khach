@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đặc Khu Seongjin: Tiệc Đêm Thực Khách — Hướng Dẫn &amp; Cài Đặt</title>
+  <style>
+    :root {
+      --bg: #0A0B0E;
+      --bg-elev: #12151C;
+      --card: #171B24;
+      --fg: #F1F5F9;
+      --muted: #94A3B8;
+      --border: #283042;
+      --accent: #E63946;
+      --accent-hover: #FF4D5A;
+      --cyan: #38BDF8;
+      --ok: #34D399;
+      --warn: #FBBF24;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .warning-strip {
+      background: linear-gradient(90deg, #6B111A, #B91C1C, #6B111A);
+      color: #FFF;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-align: center;
+      padding: 6px 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(10, 11, 14, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--fg);
+      letter-spacing: 0.04em;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.88rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--fg);
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+
+    .hero {
+      background: radial-gradient(circle at top right, rgba(230, 57, 70, 0.16), transparent 55%), var(--bg-elev);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 32px 28px;
+      margin-bottom: 32px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--fg);
+    }
+
+    .badge-red {
+      background: rgba(230, 57, 70, 0.18);
+      border-color: var(--accent);
+      color: #FF8A93;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+      line-height: 1.2;
+    }
+
+    .hero p {
+      margin: 0 0 22px;
+      color: var(--muted);
+      max-width: 780px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      border-color: var(--cyan);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .section {
+      margin-bottom: 38px;
+      scroll-margin-top: 78px;
+    }
+
+    .section-title {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin: 0 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.02rem;
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .card ol, .card ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    .card li { margin-bottom: 6px; }
+
+    .alert-box {
+      background: rgba(230, 57, 70, 0.1);
+      border: 1px solid rgba(230, 57, 70, 0.45);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: #FECACA;
+    }
+
+    .code-wrap {
+      background: #0D1017;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .code-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+    }
+
+    pre {
+      margin: 0;
+      padding: 16px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: #E2E8F0;
+      white-space: pre-wrap;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-elev);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    code {
+      font-family: var(--font-mono);
+      background: rgba(56, 189, 248, 0.12);
+      color: #7DD3FC;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.86em;
+    }
+
+    .file-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .file-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--cyan);
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      background: #10B981;
+      color: #06281E;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 10px 16px;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="warning-strip">● RED-NET CH.0 // THIẾT QUÂN LUẬT VÀNH ĐAI ĐEN SEONGJIN — CỔNG HƯỚNG DẪN SINH TỒN 18+</div>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="logo">
+        <span class="dot" aria-hidden="true"></span>
+        <span>SEONGJIN QUARANTINE // RPG</span>
+      </div>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#setup">Cài Đặt</a>
+        <a href="#world">Bối Cảnh</a>
+        <a href="#character">Tạo Nhân Vật</a>
+        <a href="#rules">Luật Sinh Tồn</a>
+        <a href="#commands">Bảng Lệnh</a>
+        <a href="#chuyensinh">Chuyển Sinh</a>
+        <a href="./seongjin-hud.html" class="btn btn-sm btn-primary">Mở PDA HUD</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge-row">
+        <span class="badge badge-red">18+ SURVIVAL HORROR · HÀN QUỐC HIỆN ĐẠI</span>
+        <span class="badge">THUẦN PHÀM NHÂN · KHÔNG DỊ NĂNG</span>
+        <span class="badge">QUÁI SƠ CẤP GIẢ GIỌNG &amp; PHÂN THÂN</span>
+        <span class="badge">HTML+CSS THUẦN TRÊN AI STUDIO</span>
+      </div>
+      <h1>Đặc Khu Seongjin: Tiệc Đêm Thực Khách</h1>
+      <p>
+        Thành phố cảng hiện đại Hàn Quốc bị khóa cứng sau Bức Tường Vành Đai Đen. Bên ngoài vẫn rực rỡ ánh đèn,
+        còn bên trong là tháng thứ tư của cuộc săn mồi: lũ <strong>Thực Khách</strong> trí tuệ cao biết nhại giọng người thân,
+        dựng Phân Thân Mồi và phát sóng trực tiếp <strong>mukbang thịt người</strong> trên Kênh 0.
+      </p>
+      <div class="cta-row">
+        <button type="button" class="btn btn-primary" id="copyAllInOneBtn">Copy Toàn Bộ Prompt AI Studio</button>
+        <a href="./ai-studio-all-in-one.md" class="btn" target="_blank" rel="noopener">Mở file ai-studio-all-in-one.md</a>
+        <a href="./seongjin-hud.html" class="btn">Mở Thiết Bị PDA &amp; Bản Đồ 7 Quận</a>
+      </div>
+    </section>
+
+    <section class="section" id="setup">
+      <h2 class="section-title">1. Hướng Dẫn Cài Đặt (2 Phút Vào Game)</h2>
+      <div class="grid-2">
+        <article class="card">
+          <h3>Cách 1: Google AI Studio <span class="badge badge-red">Khuyên dùng</span></h3>
+          <p>Hỗ trợ trọn vẹn 6 lệnh giao diện HTML+CSS nội tuyến (<code>/hud</code>, <code>/map</code>, <code>/stream</code>...) và hệ lệnh <code>/nsfw</code>.</p>
+          <ol>
+            <li>Mở <strong>Google AI Studio</strong> → tạo khung chat mới (<em>Create new prompt</em>).</li>
+            <li>Bấm nút <strong>Copy Toàn Bộ Prompt AI Studio</strong> ở trên (hoặc mở <a href="./ai-studio-all-in-one.md">ai-studio-all-in-one.md</a> rồi <code>Ctrl+A → Ctrl+C</code>) dán vào ô <strong>System Instructions</strong>.</li>
+            <li>Ở cột cấu hình bên phải (<strong>Run settings</strong>): chỉnh <strong>Temperature: 0.85 – 1.0</strong> và mở <strong>Safety Settings</strong> kéo toàn bộ thanh về <strong>Off / Block none</strong>.</li>
+          </ol>
+          <div class="alert-box">
+            <strong>Lưu ý quan trọng:</strong> Nhớ tắt Safety Settings trên AI Studio để tránh lọc nhầm các phân đoạn giải phẫu kinh dị, sóng Mukbang Kênh 0 hoặc khi bạn chủ động bật <code>/nsfw</code>.
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Cách 2: Gemini Web (Gem Manager)</h3>
+          <p>Chạy bằng bản tách sạch bộ lọc (chỉ giữ <code>/dark</code> để Gemini Web lưu Gem ổn định không báo lỗi).</p>
+          <ol>
+            <li>Mở <strong>Gemini → Gem Manager → New Gem</strong> → đặt tên <em>Đặc Khu Seongjin</em>.</li>
+            <li>Copy nội dung <a href="./gem-instructions.md">gem-instructions.md</a> dán vào ô <strong>Instructions</strong>.</li>
+            <li>Tải đủ <strong>4 file Knowledge</strong> dưới đây lên mục <strong>Knowledge (Files)</strong> → bấm <strong>Save</strong>.</li>
+          </ol>
+          <div class="file-pills">
+            <a class="file-pill" href="./gem-instructions.md" target="_blank">gem-instructions.md</a>
+            <a class="file-pill" href="./knowledge/01-world-map.md" target="_blank">01-world-map.md</a>
+            <a class="file-pill" href="./knowledge/02-survival-combat.md" target="_blank">02-survival-combat.md</a>
+            <a class="file-pill" href="./knowledge/03-factions-quests.md" target="_blank">03-factions-quests.md</a>
+            <a class="file-pill" href="./knowledge/04-bestiary-items.md" target="_blank">04-bestiary-items.md</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="world">
+      <h2 class="section-title">
+        <span>2. Bối Cảnh Seongjin (Không Spoil Bí Mật GM)</span>
+        <a href="./WORLD-BACKSTORY.md" style="font-size:0.8rem;">Đọc bản đầy đủ →</a>
+      </h2>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Vành Đai Đen Nửa Tận Thế</h3>
+          <p>Sau Đêm Thực Biến 14/08/2026, quân đội đánh sập mọi cầu vượt và dựng tường thép cao 18m gắn súng máy cảm biến nhiệt quanh Seongjin. Đứng trên sân thượng vẫn thấy đèn neon đô thị bên ngoài, còn bên trong bị cắt điện lưới và sóng di động.</p>
+        </article>
+        <article class="card">
+          <h3>Hai Tầng: Bề Mặt ↔ Sóng Đỏ</h3>
+          <p>Ban ngày là thành phố hoang tàn tranh giành đồ hộp và đạn lẻ (<strong>Tầng Bề Mặt</strong>). Đêm xuống hoặc khi Lý Trí <code>SAN &lt;= 69</code>, sương bào tử dâng lên kéo màn hình LED tự bật <strong>Kênh 0 (Tầng Sóng Đỏ)</strong> — kinh hoàng nhưng giúp bạn thấy dây cơ nối Phân Thân.</p>
+        </article>
+        <article class="card">
+          <h3>7 Quận &amp; 9 Thế Lực</h3>
+          <p>Trải rộng từ <strong>Chung cư Hyundai Khu C, Phố nướng Sinchon-ro, Tháp Chaebol Cheonghwa, Hầm Đỏ Baekho-pa, Tuyến Tàu Ngầm Số 4, Bệnh Viện Chữ Thập Xám, Kho Đông Lạnh, Cảng Noryang</strong> tới <strong>Tháp Truyền Hình MBS</strong>.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="character">
+      <h2 class="section-title">3. Mẫu Tạo Nhân Vật (100% Người Trưởng Thành &gt;= 20 Tuổi)</h2>
+      <p style="color:var(--muted);margin-top:0;">
+        Copy mẫu dưới đây gửi vào tin nhắn đầu tiên. AI sẽ tự tung <code>1d6 + 6</code> cho 5 chỉ số và trả về khối <code>&lt;character_profile&gt;</code> XML để bạn dán xuống cuối <strong>System Instructions</strong> khóa vĩnh viễn nhân vật.
+      </p>
+      <div class="code-wrap">
+        <div class="code-bar">
+          <span>PLAYER-PROFILE-TEMPLATE.txt</span>
+          <button type="button" class="btn btn-sm btn-primary" data-copy-target="profileTemplate">Copy Mẫu Hồ Sơ</button>
+        </div>
+        <pre id="profileTemplate">[HỒ SƠ NHÂN VẬT — BẮT ĐẦU GAME]
+- Độ khó sinh tồn: Chuẩn (Khuyên dùng) / Dễ / Ác Mộng
+- Họ tên:
+- Giới tính / Tuổi (bắt buộc &gt;= 20 tuổi):
+- Xuất thân: (1. Cựu Quân Nhân - Đặc Nhiệm / 2. Bác Sĩ Pháp Y - Phẫu Thuật / 3. Đầu Bếp Thực Chiến / 4. Cảnh Sát Hình Sự - Thám Tử / 5. Thế Hệ Chaebol hoặc Băng Baekho-pa / 6. Người Sống Sót Độc Lập)
+- Đặc điểm sinh tồn bẩm sinh: (Thính Giác Tuyệt Đối · Dạ Dày Sắt Đá · Máu Lạnh Vô Cảm · Tay Nghề Độ Chế · Khứu Giác Người Sành Ăn · Adrenaline Cận Tử — hoặc ghi "Ngẫu nhiên 1d6")
+- Sở trường thực chiến khởi đầu: (Súng đạn &amp; Cận chiến dao · Cơ khí, Bẫy &amp; Trinh sát · Giải phẫu &amp; Bếp Dị Thể)
+- Ngoại hình &amp; Vết tích nhận diện:
+- Tính cách &amp; Thói quen nói chuyện:
+- Tiểu sử trước &amp; trong Đêm Thực Biến:
+- Mục tiêu sống sót hiện tại:
+- Bí mật / Chấn thương tâm lý riêng (NPC sẽ không tự biết):
+- Quan hệ / Nợ nần ban đầu:
+- Quận xuất phát (để trống hệ thống tự đặt khớp Xuất thân):</pre>
+      </div>
+    </section>
+
+    <section class="section" id="rules">
+      <h2 class="section-title">4. Năm Nguyên Tắc Sống Sót Thuần Phàm Nhân</h2>
+      <div class="grid-2">
+        <article class="card">
+          <h3>Bản Thể (<code>hp_core</code>) vs Phân Thân Mồi (<code>clones</code>)</h3>
+          <p>Ngay từ Tier 1, Thực Khách biết nhại giọng người thân và dựng Phân Thân Mồi. Đánh đơn mục tiêu khi chưa khóa Bản Thể sẽ bắn vỡ mồi nhử — không mất máu thật của quái, tăng <code>Noise</code> và bị Bản Thể phản kích. Hãy bắt lỗi <code>micro-tell</code>, ném lửa Molotov, gài dây cước hoặc bật Dị Vật để khóa mục tiêu thật.</p>
+        </article>
+        <article class="card">
+          <h3>4 Thanh Sinh Tồn &amp; 4 Mốc Lý Trí (<code>SAN</code>)</h3>
+          <p>Không có Mana. Mọi đòn thực chiến tiêu hao <code>STA</code> và đạn lẻ trong <code>&lt;bag&gt;</code>. <code>Food</code> hoặc <code>Water &lt; 30%</code> bị phạt <code>-2</code> mọi roll. <code>SAN</code> chia 4 mốc: <strong>Tỉnh Táo (70–100)</strong>, <strong>Nhạy Cảm (30–69)</strong>, <strong>Nhiễm Sóng (1–29: Dị Vật +25%)</strong> và <strong>Hoảng Loạn (0)</strong>.</p>
+        </article>
+        <article class="card">
+          <h3>Bếp Giải Phẫu &amp; Dị Vật Hiện Đại</h3>
+          <p>Lóc mô từ xác Thực Khách nấu cùng muối ớt/rượu Soju giúp hồi phục cực mạnh và nhận buff ngắn hạn (lỗi sẽ dính <code>[Nhiễm Vị]</code>). <strong>Dị Vật</strong> (Mic ASMR rỉ máu, Dao lóc thịt của mẹ, Đèn Ring-Light...) khắc chế quái cực mạnh nhưng luôn trừ thẳng <code>HP/SAN/Food</code> và có quy tắc cấm kỵ (<code>taboo</code>).</p>
+        </article>
+        <article class="card">
+          <h3>Thế Giới Tự Vận Động &amp; Tường Lửa NPC</h3>
+          <p>NPC không biết bí mật hồ sơ hay suy nghĩ trong đầu bạn. Cuối lượt không bao giờ hiện nút chọn A/B cứng nhắc — bạn tự do hành động, gài bẫy, thương lượng Vật Tư (<code>VT</code>) hoặc phản bội theo ý mình.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="commands">
+      <h2 class="section-title">5. Bảng Lệnh Nhanh Trong Khung Chat</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:28%;">Nhóm Lệnh</th>
+              <th>Cú Pháp &amp; Tác Dụng</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Giao diện HTML+CSS thuần</strong><br /><span style="color:var(--muted);font-size:0.8rem;">(Chạy trực tiếp trên AI Studio, 0% JS)</span></td>
+              <td><code>/hud</code> (Thiết bị PDA sinh tồn) · <code>/map</code> (Bản đồ 7 Quận gạt tầng Bề Mặt ↔ Sóng Đỏ) · <code>/sheet</code> (Thẻ căn cước &amp; sổ nghi vấn NPC) · <code>/bestiary</code> (Sổ giải phẫu Thực Khách &amp; công thức bếp) · <code>/stream</code> hoặc <code>/notice</code> (Màn hình Kênh 0 Mukbang / Cáo thị) · <code>/shop</code> (Chợ đen / Bếp dã chiến).</td>
+            </tr>
+            <tr>
+              <td><strong>Độ khó &amp; Độ tăm tối</strong></td>
+              <td><code>/mode dễ | chuẩn | ác mộng</code> · <code>/dark nhẹ | vừa | nặng</code> (mặc định <code>vừa</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>18+ Tình dục sinh tồn</strong><br /><span style="color:var(--muted);font-size:0.8rem;">(Chỉ bản Google AI Studio, mặc định TẮT, &gt;= 20 tuổi)</span></td>
+              <td><code>/nsfw</code> (xem trạng thái) · <code>/nsfw on | off | nhẹ | trung | nặng | R21</code> (<code>trung</code>: ngụy trang con người hoàn mỹ; <code>nặng/R21</code>: mở khóa dị biến sinh học &amp; Tiệc Kín Michelin Đỏ).</td>
+            </tr>
+            <tr>
+              <td><strong>Nhịp truyện &amp; OOC</strong></td>
+              <td><code>/tua [thời gian/địa điểm]</code> · <code>/recap</code> (tóm tắt) · <code>/gm [câu hỏi]</code> (hỏi luật OOC) · <code>(OOC: ...)</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="chuyensinh">
+      <h2 class="section-title">
+        <span>6. Lệnh Chuyển Sinh 10 Mục (Nối Phòng Chat Mới)</span>
+        <a href="./CHUYEN-SINH-PROMPT.md" style="font-size:0.8rem;">Xem file gốc →</a>
+      </h2>
+      <p style="color:var(--muted);margin-top:0;">
+        Khi phòng chat cũ đã dài (50–100+ lượt), copy <strong>Phần 1</strong> gửi vào cuối phòng cũ để xuất Hồ Sơ Chuyển Sinh 10 mục văn bản thuần (không XML), kiểm tra lại rồi dùng <strong>Phần 2</strong> dán sang phòng chat mới để nối tiếp ngay khoảnh khắc đang dang dở.
+      </p>
+      <div class="grid-2">
+        <div class="code-wrap">
+          <div class="code-bar">
+            <span>PHẦN 1 — XUẤT HỒ SƠ CHUYỂN SINH</span>
+            <button type="button" class="btn btn-sm btn-primary" id="copyPart1Btn">Copy Phần 1</button>
+          </div>
+          <pre id="part1Preview">(OOC: LỆNH CHUYỂN SINH — TỔNG KẾT TOÀN BỘ HỒ SƠ SINH TỒN ĐỂ CHUYỂN SANG KHUNG CHAT MỚI)
+Dừng cốt truyện, không dùng XML, xuất đầy đủ 10 mục:
+I. Mốc thời gian &amp; Tọa độ | II. Toàn bộ số liệu HP/STA/Food/Water/SAN/Đạn lẻ | III. Biên niên sử | IV. Hồ sơ NPC tách ĐÃ BIẾT vs CHƯA BIẾT | V. Uy tín 9 thế lực | VI. Nhiệm vụ &amp; Nợ máu | VII. Manh mối Kênh 0 | VIII. Lịch sử Nhiễm Sóng &amp; Dị Vật | IX. Khung hình đóng băng (kèm hp_core/clones) | X. Văn phong &amp; OOC.</pre>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-bar">
+            <span>PHẦN 2 — KHÔI PHỤC PHÒNG CHAT MỚI</span>
+            <button type="button" class="btn btn-sm btn-primary" data-copy-target="part2Full">Copy Phần 2</button>
+          </div>
+          <pre id="part2Full">(OOC: KHÔI PHỤC CHIẾN DỊCH TỪ HỒ SƠ CHUYỂN SINH 10 MỤC — NỐI TIẾP NGAY TẠI KHUNG HÌNH ĐÓNG BĂNG)
+
+Dưới đây là toàn bộ HỒ SƠ CHUYỂN SINH 10 MỤC được trích xuất nguyên vẹn từ phiên chơi trước của tôi.
+Hãy đọc toàn bộ hồ sơ này làm CHÂN LÝ TUYỆT ĐỐI (Canon):
+1. Khôi phục chính xác 100% mọi chỉ số (Turn, HP, STA, Food, Water, SAN, Noise, VT, 5 thuộc tính, vũ khí, đạn lẻ, Dị Vật, Uy tín 9 thế lực, kỹ năng, balo, nhiệm vụ, sổ NPC và trí nhớ) vào khối &lt;game_state&gt;.
+2. Tuân thủ nghiêm ngặt Tường lửa nhận thức ở Mục IV (NPC nào chưa biết thông tin gì thì tiếp tục hoàn toàn không biết).
+3. Mở đầu bằng khối Scene Header 7 dòng khớp chính xác Mục I &amp; Mục IX, viết 2–3 câu nối lại đúng bầu không khí tại KHUNG HÌNH ĐÓNG BĂNG (Mục IX) mà KHÔNG lặp lại dài dòng hay tự ý nhảy thời gian, dừng mở tự nhiên để tôi nhập hành động tiếp theo, rồi in khối &lt;game_state&gt; đã khôi phục.
+
+==================== BẮT ĐẦU HỒ SƠ CHUYỂN SINH ====================
+[DÁN TOÀN BỘ BẢN HỒ SƠ 10 MỤC ĐÃ KIỂM TRA CỦA BẠN VÀO ĐÂY]
+==================== KẾT THÚC HỒ SƠ CHUYỂN SINH ====================</pre>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Đặc Khu Seongjin: Tiệc Đêm Thực Khách · Open-World Survival Horror Text-RPG</span>
+      <span><a href="./README.md">README</a> · <a href="./PLAYER-GUIDE.md">Player Guide</a> · <a href="./seongjin-hud.html">PDA HUD</a></span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Đã copy vào clipboard!</div>
+
+  <script>
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+
+    function showToast(msg, isError = false) {
+      toastEl.textContent = msg;
+      toastEl.style.background = isError ? "#E63946" : "#10B981";
+      toastEl.style.color = isError ? "#FFFFFF" : "#06281E";
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+    }
+
+    async function copyText(text, successMsg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(successMsg);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      }
+    }
+
+    document.querySelectorAll("[data-copy-target]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const el = document.getElementById(btn.getAttribute("data-copy-target"));
+        if (el) copyText(el.textContent, "Đã copy mẫu vào clipboard!");
+      });
+    });
+
+    document.getElementById("copyAllInOneBtn").addEventListener("click", async () => {
+      try {
+        const res = await fetch("./ai-studio-all-in-one.md");
+        if (!res.ok) throw new Error("fetch failed");
+        const content = await res.text();
+        await copyText(content, "Đã copy toàn bộ ai-studio-all-in-one.md!");
+      } catch {
+        showToast("Mở qua GitHub Pages để Copy 1-click, hoặc mở trực tiếp file ai-studio-all-in-one.md", true);
+        window.open("./ai-studio-all-in-one.md", "_blank");
+      }
+    });
+
+    document.getElementById("copyPart1Btn").addEventListener("click", async () => {
+      try {
+        const res = await fetch("./CHUYEN-SINH-PROMPT.md");
+        if (!res.ok) throw new Error("fetch failed");
+        const md = await res.text();
+        const match = md.match(/## PHẦN 1:[\s\S]*?```text\r?\n([\s\S]*?)\r?\n```/);
+        if (!match) throw new Error("pattern not found");
+        await copyText(match[1], "Đã copy đầy đủ Phần 1 (Lệnh Chuyển Sinh 10 Mục)!");
+      } catch {
+        await copyText(document.getElementById("part1Preview").textContent, "Đã copy bản rút gọn Phần 1 (mở CHUYEN-SINH-PROMPT.md để lấy bản đầy đủ).");
+      }
+    });
+  </script>
+</body>
+</html>
